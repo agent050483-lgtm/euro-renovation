@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELITE BUILD — Євроремонт під ключ та інженерні системи | Тарас</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dark: '#0B0D10',
+                        card: '#14171D',
+                        gold: '#D4AF37',
+                        goldLight: '#F3E5AB',
+                        goldDark: '#AA8220',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0D10;
+            color: #F3F4F6;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8220 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-btn {
+            background: linear-gradient(135deg, #D4AF37 0%, #AA8220 100%);
+            transition: all 0.3s ease;
+        }
+        .gold-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.4);
+        }
+        .glass-nav {
+            background: rgba(11, 13, 16, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .service-card {
+            background: linear-gradient(180deg, #161A22 0%, #101318 100%);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            transition: all 0.35s ease;
+        }
+        .service-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-6px);
+        }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold selection:text-dark">
+
+    <!-- NAVIGATION -->
+    <header class="fixed w-full top-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3">
+                    <div class="w-10 h-10 border border-gold flex items-center justify-center rounded-sm">
+                        <span class="font-serif text-gold text-xl font-bold">EB</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg sm:text-xl font-bold tracking-wider text-white block leading-none">ELITE BUILD</span>
+                        <span class="text-[10px] tracking-[0.25em] text-gold uppercase" data-i18n="brandSub">Будівельна бригада</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-gray-300">
+                    <a href="#services" class="hover:text-gold transition" data-i18n="navServices">Послуги</a>
+                    <a href="#portfolio" class="hover:text-gold transition" data-i18n="navPortfolio">Наші роботи</a>
+                    <a href="#process" class="hover:text-gold transition" data-i18n="navProcess">Етапи роботи</a>
+                    <a href="#booking" class="hover:text-gold transition" data-i18n="navBooking">Бронювання</a>
+                </nav>
+
+                <!-- Language Switcher & Phone -->
+                <div class="flex items-center space-x-3 sm:space-x-5">
+                    <div class="relative">
+                        <select id="langSelect" aria-label="Language" class="bg-card text-gray-200 text-xs sm:text-sm font-semibold border border-gold/40 rounded px-2.5 py-1.5 focus:outline-none focus:border-gold cursor-pointer">
+                            <option value="uk">🇺🇦 UA</option>
+                            <option value="ru">🇷🇺 RU</option>
+                            <option value="en">🇬🇧 EN</option>
+                            <option value="pt">🇵🇹 PT</option>
+                            <option value="fr">🇫🇷 FR</option>
+                        </select>
+                    </div>
+
+                    <a href="tel:+380503864160" class="hidden sm:flex items-center space-x-2 text-sm font-semibold text-white hover:text-gold transition">
+                        <i class="fa-solid fa-phone text-gold"></i>
+                        <span>+380 50 386 4160</span>
+                    </a>
+
+                    <a href="#booking" class="gold-btn text-dark font-bold text-xs sm:text-sm px-4 py-2.5 rounded-sm uppercase tracking-wider" data-i18n="navCta">
+                        Замовити
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <!-- [PHOTO_HERO]: Заміни посилання src на свою головну фотографію ремонту (наприклад: src="hero.jpg") -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Преміальний євроремонт" 
+                 class="w-full h-full object-cover object-center opacity-40">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-dark/40"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-dark/60"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+            <div class="max-w-3xl">
+                <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full border border-gold/30 bg-gold/10 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+                    <span class="text-xs font-semibold tracking-widest uppercase text-gold" data-i18n="heroBadge">Повний цикл будівництва та інженерії</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+                    <span data-i18n="heroTitle1">Бездоганний</span> 
+                    <span class="gold-gradient-text" data-i18n="heroTitle2">Євроремонт під ключ</span>
+                </h1>
+
+                <p class="text-gray-300 text-base sm:text-lg lg:text-xl leading-relaxed mb-8 font-light" data-i18n="heroDesc">
+                    Усі види будівельних та оздоблювальних робіт преміум-класу: стяжка підлоги, гіпсокартон, електрика, водопостачання, кондиціонування, автономне живлення (СЕС) та виготовлення меблів за індивідуальним замовленням.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 mb-12">
+                    <a href="#booking" class="gold-btn text-dark font-bold text-center px-8 py-4 rounded-sm uppercase tracking-wider text-sm" data-i18n="heroBtnBook">
+                        Забронювати дату ремонту
+                    </a>
+                    <a href="tel:+380503864160" class="border border-white/25 hover:border-gold bg-white/5 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-sm flex items-center justify-center space-x-3 transition">
+                        <i class="fa-solid fa-phone-volume text-gold"></i>
+                        <span>+380 50 386 4160 <span class="text-gold font-normal" data-i18n="tarasName">(Тарас)</span></span>
+                    </a>
+                </div>
+
+                <!-- Key Stats -->
+                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-white/10 max-w-xl">
+                    <div>
+                        <div class="font-serif text-2xl sm:text-3xl font-bold text-gold">100%</div>
+                        <div class="text-xs sm:text-sm text-gray-400 mt-1" data-i18n="stat1">Гарантія на всі роботи</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-2xl sm:text-3xl font-bold text-gold">360°</div>
+                        <div class="text-xs sm:text-sm text-gray-400 mt-1" data-i18n="stat2">Від чорнових робіт до меблів</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-2xl sm:text-3xl font-bold text-gold" data-i18n="stat3Val">Під ключ</div>
+                        <div class="text-xs sm:text-sm text-gray-400 mt-1" data-i18n="stat3">Інженерія, СЕС та декор</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="py-20 lg:py-28 bg-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]" data-i18n="servTag">Наші спеціалізації</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3 mb-4" data-i18n="servTitle">Повний спектр робіт під ключ</h2>
+                <p class="text-gray-400 text-sm sm:text-base" data-i18n="servSub">Виконуємо всі етапи створення сучасного, енергонезалежного та комфортного житла чи комерційного об'єкта однією злагодженою командою.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Service 1: Turnkey -->
+                <div class="service-card p-7 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-13 h-13 w-12 h-12 rounded-sm bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s1Title">Будівництво та ремонт під ключ</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s1Desc">Усі види будівельних та оздоблювальних робіт: демонтаж, перепланування, штукатурка, шпаклювання, фарбування, плитка та повна здача об'єкта.</p>
+                    </div>
+                    <a href="#booking" onclick="selectService('turnkey')" class="text-gold text-xs font-bold uppercase tracking-wider flex items-center space-x-2 hover:text-goldLight">
+                        <span data-i18n="bookService">Забронювати</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 2: Floor Screed -->
+                <div class="service-card p-7 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+                            <i class="fa-solid fa-layer-group"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s2Title">Стяжка підлоги</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s2Desc">Ідеально рівна напівсуха, класична та самовирівнювальна стяжка під ламінат, паркет чи керамограніт. Лазерний рівень, армування та шумоізоляція.</p>
+                    </div>
+                    <a href="#booking" onclick="selectService('screed')" class="text-gold text-xs font-bold uppercase tracking-wider flex items-center space-x-2 hover:text-goldLight">
+                        <span data-i18n="bookService">Забронювати</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 3: Drywall -->
+                <div class="service-card p-7 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+                            <i class="fa-solid fa-ruler-combined"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s3Title">Гіпсокартонні роботи</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s3Desc">Багаторівневі стелі, тіньові шви, приховані ніші під LED-підсвітку та карнизи, звукоізоляційні перегородки та складні архітектурні короби.</p>
+                    </div>
+                    <a href="#booking" onclick="selectService('drywall')" class="text-gold text-xs font-bold uppercase tracking-wider flex items-center space-x-2 hover:text-goldLight">
+                        <span data-i18n="bookService">Забронювати</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 4: Plumbing & Water -->
+                <div class="service-card p-7 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+                            <i class="fa-solid fa-faucet-drip"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s4Title">Водопостачання та водовідведення</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s4Desc">Монтаж, заміна та відновлення систем водопостачання й каналізації, колекторна розводка, інсталяції, фільтрація води, тепла підлога та сантехніка.</p>
+                    </div>
+                    <a href="#booking" onclick="selectService('plumbing')" class="text-gold text-xs font-bold uppercase tracking-wider flex items-center space-x-2 hover:text-goldLight">
+                        <span data-i18n="bookService">Забронювати</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 5: Electrical & Panels -->
+                <div class="service-card p-7 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s5Title">Електропроводка та щитки</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s5Desc">Повний ремонт та заміна електропроводки, професійна збірка й монтаж розподільних щитків, автоматика захисту, реле напруги, освітлення та заземлення.</p>
+                    </div>
+                    <a href="#booking" onclick="selectService('electric')" class="text-gold text-xs font-bold uppercase tracking-wider flex items-center space-x-2 hover:text-goldLight">
+                        <span data-i18n="bookService">Забронювати</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 6: Air Conditioning -->
+                <div class="service-card p-7 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+                            <i class="fa-solid fa-snowflake"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s6Title">Системи кондиціонування</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s6Desc">Проєктування, закладка магістралей на етапі ремонту та монтаж систем кондиціонування будь-яких типів: спліт-системи, мульти-спліт, канальні та касетні.</p>
+                    </div>
+                    <a href="#booking" onclick="selectService('hvac')" class="text-gold text-xs font-bold uppercase tracking-wider flex items-center space-x-2 hover:text-goldLight">
+                        <span data-i18n="bookService">Забронювати</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 7: Autonomous Power & Solar (SES) -->
+                <div class="service-card p-7 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+                            <i class="fa-solid fa-solar-panel"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s7Title">Автономне живлення та СЕС</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s7Desc">Встановлення сонячних електростанцій (СЕС), гібридних інверторів, акумуляторних систем (LiFePO4) та автоматичного введення резерву (АВР) для повної енергонезалежності.</p>
+                    </div>
+                    <a href="#booking" onclick="selectService('solar')" class="text-gold text-xs font-bold uppercase tracking-wider flex items-center space-x-2 hover:text-goldLight">
+                        <span data-i18n="bookService">Забронювати</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Service 8: Custom Furniture -->
+                <div class="service-card p-7 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/30 flex items-center justify-center text-gold text-xl mb-5">
+                            <i class="fa-solid fa-couch"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s8Title">Меблі на замовлення</h3>
+                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s8Desc">Виготовлення корпусних та вбудованих меблів за індивідуальними розмірами: кухні, гардеробні, шафи-купе, меблі для ванної та вітальні з преміальною фурнітурою.</p>
+                    </div>
+                    <a href="#booking" onclick="selectService('furniture')" class="text-gold text-xs font-bold uppercase tracking-wider flex items-center space-x-2 hover:text-goldLight">
+                        <span data-i18n="bookService">Забронювати</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION (Easy to replace photos) -->
+    <section id="portfolio" class="py-20 lg:py-28 bg-[#0E1116] border-y border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14">
+                <div>
+                    <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]" data-i18n="portTag">Портфоліо</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3" data-i18n="portTitle">Приклади наших об'єктів</h2>
+                </div>
+                <p class="text-gray-400 text-sm max-w-md mt-4 md:mt-0" data-i18n="portSub">
+                    Кожен об'єкт виконується з ювелірною увагою до геометрії площин, надійності інженерних мереж та бездоганної естетики.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Photo 1 -->
+                <div class="group relative overflow-hidden rounded-sm bg-card border border-white/10 aspect-[4/3]">
+                    <!-- [PHOTO_PORTFOLIO_1]: Заміни на своє фото (наприклад: src="work1.jpg") -->
+                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" 
+                         alt="Євроремонт та меблі на замовлення" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/30 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p1Cat">Під ключ та меблі</span>
+                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p1Title">Сучасні апартаменти та індивідуальні меблі</h3>
+                    </div>
+                </div>
+
+                <!-- Photo 2 -->
+                <div class="group relative overflow-hidden rounded-sm bg-card border border-white/10 aspect-[4/3]">
+                    <!-- [PHOTO_PORTFOLIO_2]: Заміни на своє фото (наприклад: src="work2.jpg") -->
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" 
+                         alt="Гіпсокартонні стелі та кондиціонування" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/30 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p2Cat">Гіпсокартон та клімат</span>
+                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p2Title">Багаторівневі стелі та приховане кондиціонування</h3>
+                    </div>
+                </div>
+
+                <!-- Photo 3 -->
+                <div class="group relative overflow-hidden rounded-sm bg-card border border-white/10 aspect-[4/3]">
+                    <!-- [PHOTO_PORTFOLIO_3]: Заміни на своє фото (наприклад: src="work3.jpg") -->
+                    <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=900&q=80" 
+                         alt="Ідеальна стяжка та укладання підлоги" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/30 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p3Cat">Стяжка та підлога</span>
+                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p3Title">Ідеальна площина під паркет та плитку</h3>
+                    </div>
+                </div>
+
+                <!-- Photo 4 -->
+                <div class="group relative overflow-hidden rounded-sm bg-card border border-white/10 aspect-[4/3]">
+                    <!-- [PHOTO_PORTFOLIO_4]: Заміни на своє фото (наприклад: src="work4.jpg") -->
+                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80" 
+                         alt="Монтаж електрощитків та електрика" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/30 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p4Cat">Електрика та щитки</span>
+                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p4Title">Монтаж розподільних щитків та проводки</h3>
+                    </div>
+                </div>
+
+                <!-- Photo 5 -->
+                <div class="group relative overflow-hidden rounded-sm bg-card border border-white/10 aspect-[4/3]">
+                    <!-- [PHOTO_PORTFOLIO_5]: Заміни на своє фото (наприклад: src="work5.jpg") -->
+                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80" 
+                         alt="Сонячні електростанції та автономне живлення" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/30 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p5Cat">СЕС та автономність</span>
+                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p5Title">Сонячні електростанції та резервне живлення</h3>
+                    </div>
+                </div>
+
+                <!-- Photo 6 -->
+                <div class="group relative overflow-hidden rounded-sm bg-card border border-white/10 aspect-[4/3]">
+                    <!-- [PHOTO_PORTFOLIO_6]: Заміни на своє фото (наприклад: src="work6.jpg") -->
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" 
+                         alt="Водопостачання та санвузол під ключ" 
+                         class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/30 to-transparent opacity-90"></div>
+                    <div class="absolute bottom-0 left-0 p-6">
+                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p6Cat">Водопостачання та санвузли</span>
+                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p6Title">Інженерна сантехніка та керамограніт</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section id="process" class="py-20 lg:py-24 bg-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]" data-i18n="procTag">Як ми працюємо</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-3" data-i18n="procTitle">4 кроки до ідеального ремонту</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="relative p-6 border-l-2 border-gold bg-card/50">
+                    <span class="font-serif text-4xl font-bold text-gold/30 block mb-2">01</span>
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="st1Title">Бронювання дати</h3>
+                    <p class="text-sm text-gray-400" data-i18n="st1Desc">Обираєте дати у формі нижче та надсилаєте заявку по SMS або у месенджер Тарасу. Виїжджаємо на заміри.</p>
+                </div>
+                <div class="relative p-6 border-l-2 border-gold bg-card/50">
+                    <span class="font-serif text-4xl font-bold text-gold/30 block mb-2">02</span>
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="st2Title">Кошторис та проєкт</h3>
+                    <p class="text-sm text-gray-400" data-i18n="st2Desc">Розраховуємо будівельні роботи, електрику, сантехніку, клімат, СЕС та індивідуальні меблі без прихованих витрат.</p>
+                </div>
+                <div class="relative p-6 border-l-2 border-gold bg-card/50">
+                    <span class="font-serif text-4xl font-bold text-gold/30 block mb-2">03</span>
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="st3Title">Комплексна реалізація</h3>
+                    <p class="text-sm text-gray-400" data-i18n="st3Desc">Виконуємо чорнові, інженерні та чистові роботи з фото- і відеозвітами на кожному етапі.</p>
+                </div>
+                <div class="relative p-6 border-l-2 border-gold bg-card/50">
+                    <span class="font-serif text-4xl font-bold text-gold/30 block mb-2">04</span>
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="st4Title">Здача під ключ</h3>
+                    <p class="text-sm text-gray-400" data-i18n="st4Desc">Встановлення меблів, запуск усіх систем, прибирання та передача ключів від готового об'єкта.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section id="booking" class="py-20 lg:py-28 bg-gradient-to-b from-[#0E1116] to-dark relative">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-card border border-gold/30 rounded-sm shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-5">
+                
+                <!-- Left Info Column -->
+                <div class="lg:col-span-2 bg-gradient-to-br from-[#1A1E26] to-[#11141A] p-8 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-gold/20">
+                    <div>
+                        <span class="text-gold text-xs font-bold uppercase tracking-[0.2em]" data-i18n="bookTag">Онлайн-запис та SMS</span>
+                        <h2 class="font-serif text-3xl font-bold text-white mt-2 mb-4" data-i18n="bookTitle">Забронювати ремонт на дати</h2>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-8" data-i18n="bookDesc">
+                            Оберіть потрібні послуги, вкажіть дати початку та орієнтовного завершення, і миттєво відправте бронювання по SMS або в месенджер на номер Тараса.
+                        </p>
+
+                        <div class="space-y-5">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-sm bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                                    <i class="fa-solid fa-user-tie"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-gray-400 uppercase" data-i18n="contactHead">Керівник бригади</div>
+                                    <div class="text-white font-semibold text-base" data-i18n="contactTaras">Тарас</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-10 h-10 rounded-sm bg-gold/10 border border-gold/30 flex items-center justify-center text-gold shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-gray-400 uppercase" data-i18n="contactPhoneLabel">Телефон / SMS для замовлення</div>
+                                    <a href="tel:+380503864160" class="text-gold hover:text-goldLight font-bold text-lg transition">+380 50 386 4160</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Direct Messengers & SMS -->
+                    <div class="mt-10 pt-6 border-t border-white/10">
+                        <div class="text-xs text-gray-400 uppercase tracking-wider mb-3" data-i18n="fastChat">Швидкий зв'язок та SMS:</div>
+                        <div class="flex flex-wrap gap-2.5">
+                            <a href="sms:+380503864160" class="flex items-center space-x-2 bg-gold/15 hover:bg-gold/25 border border-gold/50 text-white px-3.5 py-2 rounded-sm text-xs font-semibold transition">
+                                <i class="fa-solid fa-comment-sms text-gold text-base"></i>
+                                <span>SMS</span>
+                            </a>
+                            <a href="https://wa.me/380503864160" target="_blank" class="flex items-center space-x-2 bg-[#25D366]/15 hover:bg-[#25D366]/25 border border-[#25D366]/40 text-white px-3.5 py-2 rounded-sm text-xs font-semibold transition">
+                                <i class="fa-brands fa-whatsapp text-[#25D366] text-base"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                            <a href="https://t.me/+380503864160" target="_blank" class="flex items-center space-x-2 bg-[#229ED9]/15 hover:bg-[#229ED9]/25 border border-[#229ED9]/40 text-white px-3.5 py-2 rounded-sm text-xs font-semibold transition">
+                                <i class="fa-brands fa-telegram text-[#229ED9] text-base"></i>
+                                <span>Telegram</span>
+                            </a>
+                            <a href="viber://chat?number=%2B380503864160" class="flex items-center space-x-2 bg-[#7360F2]/15 hover:bg-[#7360F2]/25 border border-[#7360F2]/40 text-white px-3.5 py-2 rounded-sm text-xs font-semibold transition">
+                                <i class="fa-brands fa-viber text-[#7360F2] text-base"></i>
+                                <span>Viber</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form Column -->
+                <div class="lg:col-span-3 p-8 sm:p-10">
+                    <form id="bookingForm" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2" data-i18n="fNameLabel">Ваше ім'я *</label>
+                                <input type="text" id="clientName" required data-i18n-placeholder="fNamePh" placeholder="Олександр" 
+                                       class="w-full bg-dark border border-white/15 focus:border-gold rounded-sm px-4 py-3 text-white text-sm focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2" data-i18n="fPhoneLabel">Ваш телефон *</label>
+                                <input type="tel" id="clientPhone" required placeholder="+380 (__) ___ __ __" 
+                                       class="w-full bg-dark border border-white/15 focus:border-gold rounded-sm px-4 py-3 text-white text-sm focus:outline-none">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2" data-i18n="fServiceLabel">Вид робіт *</label>
+                                <select id="serviceType" class="w-full bg-dark border border-white/15 focus:border-gold rounded-sm px-4 py-3 text-white text-sm focus:outline-none">
+                                    <option value="turnkey" data-i18n="optTurnkey">Усі види будівельних та оздоблювальних робіт (під ключ)</option>
+                                    <option value="screed" data-i18n="optScreed">Стяжка підлоги</option>
+                                    <option value="drywall" data-i18n="optDrywall">Гіпсокартонні роботи</option>
+                                    <option value="plumbing" data-i18n="optPlumbing">Монтаж / відновлення водопостачання та водовідведення</option>
+                                    <option value="electric" data-i18n="optElectric">Ремонт / заміна електропроводки, монтаж щитків</option>
+                                    <option value="hvac" data-i18n="optHvac">Системи кондиціонування будь-яких типів</option>
+                                    <option value="solar" data-i18n="optSolar">Автономне електроживлення, СЕС</option>
+                                    <option value="furniture" data-i18n="optFurniture">Меблі за індивідуальним замовленням</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2" data-i18n="fAreaLabel">Орієнтовна площа (м²) / Обсяг</label>
+                                <input type="text" id="areaSize" placeholder="65 м²" 
+                                       class="w-full bg-dark border border-white/15 focus:border-gold rounded-sm px-4 py-3 text-white text-sm focus:outline-none">
+                            </div>
+                        </div>
+
+                        <!-- Booking Dates Range -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2" data-i18n="fDateStartLabel">Дата початку *</label>
+                                <input type="date" id="startDate" required
+                                       class="w-full bg-dark border border-white/15 focus:border-gold rounded-sm px-3.5 py-3 text-white text-sm focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2" data-i18n="fDateEndLabel">Бажана дата завершення</label>
+                                <input type="date" id="endDate" 
+                                       class="w-full bg-dark border border-white/15 focus:border-gold rounded-sm px-3.5 py-3 text-white text-sm focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2" data-i18n="fObjectLabel">Тип об'єкта</label>
+                                <select id="objectType" class="w-full bg-dark border border-white/15 focus:border-gold rounded-sm px-3.5 py-3 text-white text-sm focus:outline-none">
+                                    <option value="apartment" data-i18n="objApt">Квартира</option>
+                                    <option value="house" data-i18n="objHouse">Приватний будинок / Котедж</option>
+                                    <option value="commercial" data-i18n="objComm">Комерційне приміщення / Офіс</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gray-300 mb-2" data-i18n="fCommentLabel">Деталі замовлення (електрика, СЕС, меблі, сантехніка тощо)</label>
+                            <textarea id="clientComment" rows="3" data-i18n-placeholder="fCommentPh" placeholder="Вкажіть які роботи потрібні, адресу об'єкта або зручний час для дзвінка..." 
+                                      class="w-full bg-dark border border-white/15 focus:border-gold rounded-sm px-4 py-3 text-white text-sm focus:outline-none"></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                            <button type="submit" data-action="sms" class="gold-btn text-dark font-bold py-4 px-4 rounded-sm uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-comment-sms text-base"></i>
+                                <span data-i18n="fSubmitSms">Забронювати та відправити SMS</span>
+                            </button>
+                            <button type="submit" data-action="options" class="border border-gold text-gold hover:bg-gold hover:text-dark font-bold py-4 px-4 rounded-sm uppercase tracking-wider text-xs sm:text-sm flex items-center justify-center space-x-2 transition">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span data-i18n="fSubmitAll">Інші способи відправки</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Booking Confirmation Panel (Appears after submit) -->
+                    <div id="bookingSuccess" class="hidden mt-6 p-6 bg-dark border border-gold rounded-sm">
+                        <div class="flex items-center space-x-3 text-gold mb-2">
+                            <i class="fa-solid fa-circle-check text-2xl"></i>
+                            <h4 class="font-serif text-xl font-bold text-white" data-i18n="succTitle">Бронювання на дати сформовано!</h4>
+                        </div>
+                        <p class="text-sm text-gray-300 mb-4" data-i18n="succDesc">
+                            Натисніть кнопку нижче, щоб відправити готове SMS-повідомлення або заявку в месенджер на номер +380 50 386 4160 (Тарас):
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                            <a id="smsSendLink" href="#" class="gold-btn text-dark font-bold py-3 px-3 rounded-sm text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-comment-sms text-base"></i>
+                                <span data-i18n="sendSms">Відправити SMS</span>
+                            </a>
+                            <a id="waSendLink" href="#" target="_blank" class="bg-[#25D366] hover:bg-[#20bd5a] text-dark font-bold py-3 px-3 rounded-sm text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 transition">
+                                <i class="fa-brands fa-whatsapp text-base"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                            <a id="tgSendLink" href="#" target="_blank" class="bg-[#229ED9] hover:bg-[#1d8cc2] text-white font-bold py-3 px-3 rounded-sm text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 transition">
+                                <i class="fa-brands fa-telegram text-base"></i>
+                                <span>Telegram</span>
+                            </a>
+                            <a href="tel:+380503864160" class="border border-gold text-gold hover:bg-gold hover:text-dark font-bold py-3 px-3 rounded-sm text-xs uppercase tracking-wider text-center flex items-center justify-center space-x-2 transition">
+                                <i class="fa-solid fa-phone"></i>
+                                <span data-i18n="callNow">Подзвонити</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#08090B] border-t border-white/10 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-9 h-9 border border-gold flex items-center justify-center rounded-sm">
+                    <span class="font-serif text-gold font-bold">EB</span>
+                </div>
+                <div>
+                    <span class="font-serif text-base font-bold text-white block">ELITE BUILD</span>
+                    <span class="text-xs text-gray-500" data-i18n="footerSub">Ремонт під ключ • Стяжка • Гіпсокартон • Електрика • Сантехніка • Клімат • СЕС • Меблі</span>
+                </div>
+            </div>
+
+            <div class="text-center md:text-right">
+                <a href="tel:+380503864160" class="text-gold font-bold text-lg hover:underline">+380 50 386 4160</a>
+                <p class="text-xs text-gray-500 mt-1" data-i18n="footerCopy">© 2026 Бригада Тараса. Всі права захищено.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Call & SMS Buttons for Mobile -->
+    <div class="fixed bottom-5 right-5 z-50 sm:hidden flex flex-col space-y-3">
+        <a href="sms:+380503864160" aria-label="SMS Taras" class="w-13 h-13 w-12 h-12 rounded-full bg-card border border-gold text-gold flex items-center justify-center shadow-2xl">
+            <i class="fa-solid fa-comment-sms text-lg"></i>
+        </a>
+        <a href="tel:+380503864160" aria-label="Call Taras" class="w-14 h-14 rounded-full gold-btn text-dark flex items-center justify-center shadow-2xl">
+            <i class="fa-solid fa-phone text-xl"></i>
+        </a>
+    </div>
+
+    <!-- MULTILINGUAL DICTIONARY & SCRIPT (UA, RU, EN, PT, FR) -->
+    <script>
+        const translations = {
+            uk: {
+                brandSub: "Будівельна бригада",
+                navServices: "Послуги",
+                navPortfolio: "Наші роботи",
+                navProcess: "Етапи роботи",
+                navBooking: "Бронювання",
+                navCta: "Замовити",
+                heroBadge: "Повний цикл будівництва та інженерії",
+                heroTitle1: "Бездоганний",
+                heroTitle2: "Євроремонт під ключ",
+                heroDesc: "Усі види будівельних та оздоблювальних робіт преміум-класу: стяжка підлоги, гіпсокартон, електрика, водопостачання, кондиціонування, автономне живлення (СЕС) та виготовлення меблів за індивідуальним замовленням.",
+                heroBtnBook: "Забронювати дату ремонту",
+                tarasName: "(Тарас)",
+                stat1: "Гарантія на всі роботи",
+                stat2: "Від чорнових робіт до меблів",
+                stat3Val: "Під ключ",
+                stat3: "Інженерія, СЕС та декор",
+                servTag: "Наші спеціалізації",
+                servTitle: "Повний спектр робіт під ключ",
+                servSub: "Виконуємо всі етапи створення сучасного, енергонезалежного та комфортного житла чи комерційного об'єкта однією злагодженою командою.",
+                s1Title: "Будівництво та ремонт під ключ",
+                s1Desc: "Усі види будівельних та оздоблювальних робіт: демонтаж, перепланування, штукатурка, шпаклювання, фарбування, плитка та повна здача об'єкта.",
+                s2Title: "Стяжка підлоги",
+                s2Desc: "Ідеально рівна напівсуха, класична та самовирівнювальна стяжка під ламінат, паркет чи керамограніт. Лазерний рівень, армування та шумоізоляція.",
+                s3Title: "Гіпсокартонні роботи",
+                s3Desc: "Багаторівневі стелі, тіньові шви, приховані ніші під LED-підсвітку та карнизи, звукоізоляційні перегородки та складні архітектурні короби.",
+                s4Title: "Водопостачання та водовідведення",
+                s4Desc: "Монтаж, заміна та відновлення систем водопостачання й каналізації, колекторна розводка, інсталяції, фільтрація води, тепла підлога та сантехніка.",
+                s5Title: "Електропроводка та щитки",
+                s5Desc: "Повний ремонт та заміна електропроводки, професійна збірка й монтаж розподільних щитків, автоматика захисту, реле напруги, освітлення та заземлення.",
+                s6Title: "Системи кондиціонування",
+                s6Desc: "Проєктування, закладка магістралей на етапі ремонту та монтаж систем кондиціонування будь-яких типів: спліт-системи, мульти-спліт, канальні та касетні.",
+                s7Title: "Автономне живлення та СЕС",
+                s7Desc: "Встановлення сонячних електростанцій (СЕС), гібридних інверторів, акумуляторних систем (LiFePO4) та автоматичного введення резерву (АВР) для повної енергонезалежності.",
+                s8Title: "Меблі на замовлення",
+                s8Desc: "Виготовлення корпусних та вбудованих меблів за індивідуальними розмірами: кухні, гардеробні, шафи-купе, меблі для ванної та вітальні з преміальною фурнітурою.",
+                bookService: "Забронювати",
+                portTag: "Портфоліо",
+                portTitle: "Приклади наших об'єктів",
+                portSub: "Кожен об'єкт виконується з ювелірною увагою до геометрії площин, надійності інженерних мереж та бездоганної естетики.",
+                p1Cat: "Під ключ та меблі",
+                p1Title: "Сучасні апартаменти та індивідуальні меблі",
+                p2Cat: "Гіпсокартон та клімат",
+                p2Title: "Багаторівневі стелі та приховане кондиціонування",
+                p3Cat: "Стяжка та підлога",
+                p3Title: "Ідеальна площина під паркет та плитку",
+                p4Cat: "Електрика та щитки",
+                p4Title: "Монтаж розподільних щитків та проводки",
+                p5Cat: "СЕС та автономність",
+                p5Title: "Сонячні електростанції та резервне живлення",
+                p6Cat: "Водопостачання та санвузли",
+                p6Title: "Інженерна сантехніка та керамограніт",
+                procTag: "Як ми працюємо",
+                procTitle: "4 кроки до ідеального ремонту",
+                st1Title: "Бронювання дати",
+                st1Desc: "Обираєте дати у формі нижче та надсилаєте заявку по SMS або у месенджер Тарасу. Виїжджаємо на заміри.",
+                st2Title: "Кошторис та проєкт",
+                st2Desc: "Розраховуємо будівельні роботи, електрику, сантехніку, клімат, СЕС та індивідуальні меблі без прихованих витрат.",
+                st3Title: "Комплексна реалізація",
+                st3Desc: "Виконуємо чорнові, інженерні та чистові роботи з фото- і відеозвітами на кожному етапі.",
+                st4Title: "Здача під ключ",
+                st4Desc: "Встановлення меблів, запуск усіх систем, прибирання та передача ключів від готового об'єкта.",
+                bookTag: "Онлайн-запис та SMS",
+                bookTitle: "Забронювати ремонт на дати",
+                bookDesc: "Оберіть потрібні послуги, вкажіть дати початку та орієнтовного завершення, і миттєво відправте бронювання по SMS або в месенджер на номер Тараса.",
+                contactHead: "Керівник бригади",
+                contactTaras: "Тарас",
+                contactPhoneLabel: "Телефон / SMS для замовлення",
+                fastChat: "Швидкий зв'язок та SMS:",
+                fNameLabel: "Ваше ім'я *",
+                fNamePh: "Олександр",
+                fPhoneLabel: "Ваш телефон *",
+                fServiceLabel: "Вид робіт *",
+                optTurnkey: "Усі види будівельних та оздоблювальних робіт (під ключ)",
+                optScreed: "Стяжка підлоги",
+                optDrywall: "Гіпсокартонні роботи",
+                optPlumbing: "Монтаж / відновлення водопостачання та водовідведення",
+                optElectric: "Ремонт / заміна електропроводки, монтаж щитків",
+                optHvac: "Системи кондиціонування будь-яких типів",
+                optSolar: "Автономне електроживлення, СЕС",
+                optFurniture: "Меблі за індивідуальним замовленням",
+                fAreaLabel: "Орієнтовна площа (м²) / Обсяг",
+                fDateStartLabel: "Дата початку *",
+                fDateEndLabel: "Бажана дата завершення",
+                fObjectLabel: "Тип об'єкта",
+                objApt: "Квартира",
+                objHouse: "Приватний будинок / Котедж",
+                objComm: "Комерційне приміщення / Офіс",
+                fCommentLabel: "Деталі замовлення (електрика, СЕС, меблі, сантехніка тощо)",
+                fCommentPh: "Вкажіть які роботи потрібні, адресу об'єкта або зручний час для дзвінка...",
+                fSubmitSms: "Забронювати та відправити SMS",
+                fSubmitAll: "Інші способи відправки",
+                succTitle: "Бронювання на дати сформовано!",
+                succDesc: "Натисніть кнопку нижче, щоб відправити готове SMS-повідомлення або заявку в месенджер на номер +380 50 386 4160 (Тарас):",
+                sendSms: "Відправити SMS",
+                callNow: "Подзвонити",
+                footerSub: "Ремонт під ключ • Стяжка • Гіпсокартон • Електрика • Сантехніка • Клімат • СЕС • Меблі",
+                footerCopy: "© 2026 Бригада Тараса. Всі права захищено."
+            },
+            ru: {
+                brandSub: "Строительная бригада",
+                navServices: "Услуги",
+                navPortfolio: "Наши работы",
+                navProcess: "Этапы работы",
+                navBooking: "Бронирование",
+                navCta: "Заказать",
+                heroBadge: "Полный цикл строительства и инженерии",
+                heroTitle1: "Безупречный",
+                heroTitle2: "Евроремонт под ключ",
+                heroDesc: "Все виды строительных и отделочных работ премиум-класса: стяжка пола, гипсокартон, электрика, водоснабжение, кондиционирование, автономное питание (СЭС) и изготовление мебели по индивидуальному заказу.",
+                heroBtnBook: "Забронировать дату ремонта",
+                tarasName: "(Тарас)",
+                stat1: "Гарантия на все работы",
+                stat2: "От черновых работ до мебели",
+                stat3Val: "Под ключ",
+                stat3: "Инженерия, СЭС и декор",
+                servTag: "Наши специализации",
+                servTitle: "Полный спектр работ под ключ",
+                servSub: "Выполняем все этапы создания современного, энергонезависимого и комфортного жилья или коммерческого объекта одной слаженной командой.",
+                s1Title: "Строительство и ремонт под ключ",
+                s1Desc: "Все виды строительных и отделочных работ: демонтаж, перепланировка, штукатурка, шпаклевка, покраска, плитка и полная сдача объекта.",
+                s2Title: "Стяжка пола",
+                s2Desc: "Идеально ровная полусухая, классическая и самовыравнивающаяся стяжка под ламинат, паркет или керамогранит. Лазерный уровень, армирование и шумоизоляция.",
+                s3Title: "Гипсокартонные работы",
+                s3Desc: "Многоуровневые потолки, теневые швы, скрытые ниши под LED-подсветку и карнизы, звукоизоляционные перегородки и сложные архитектурные короба.",
+                s4Title: "Водоснабжение и водоотведение",
+                s4Desc: "Монтаж, замена и восстановление систем водоснабжения и канализации, коллекторная разводка, инсталляции, фильтрация воды, теплый пол и сантехника.",
+                s5Title: "Электропроводка и щитки",
+                s5Desc: "Полный ремонт и замена электропроводки, профессиональная сборка и монтаж распределительных щитков, автоматика защиты, реле напряжения, освещение и заземление.",
+                s6Title: "Системы кондиционирования",
+                s6Desc: "Проектирование, закладка магистралей на этапе ремонта и монтаж систем кондиционирования любых типов: сплит-системы, мульти-сплит, канальные и кассетные.",
+                s7Title: "Автономное питание и СЭС",
+                s7Desc: "Установка солнечных электростанций (СЭС), гибридных инверторов, аккумуляторных систем (LiFePO4) и автоматического ввода резерва (АВР) для полной энергонезависимости.",
+                s8Title: "Мебель на заказ",
+                s8Desc: "Изготовление корпусной и встроенной мебели по индивидуальным размерам: кухни, гардеробные, шкафы-купе, мебель для ванной и гостиной с премиальной фурнитурой.",
+                bookService: "Забронировать",
+                portTag: "Портфолио",
+                portTitle: "Примеры наших объектов",
+                portSub: "Каждый объект выполняется с ювелирным вниманием к геометрии плоскостей, надежности инженерных сетей и безупречной эстетике.",
+                p1Cat: "Под ключ и мебель",
+                p1Title: "Современные апартаменты и индивидуальная мебель",
+                p2Cat: "Гипсокартон и климат",
+                p2Title: "Многоуровневые потолки и скрытое кондиционирование",
+                p3Cat: "Стяжка и полы",
+                p3Title: "Идеальная плоскость под паркет и плитку",
+                p4Cat: "Электрика и щитки",
+                p4Title: "Монтаж распределительных щитков и проводки",
+                p5Cat: "СЭС и автономность",
+                p5Title: "Солнечные электростанции и резервное питание",
+                p6Cat: "Водоснабжение и санузлы",
+                p6Title: "Инженерная сантехника и керамогранит",
+                procTag: "Как мы работаем",
+                procTitle: "4 шага к идеальному ремонту",
+                st1Title: "Бронирование даты",
+                st1Desc: "Выбираете даты в форме ниже и отправляете заявку по SMS или в мессенджер Тарасу. Выезжаем на замеры.",
+                st2Title: "Смета и проект",
+                st2Desc: "Рассчитываем строительные работы, электрику, сантехнику, климат, СЭС и индивидуальную мебель без скрытых расходов.",
+                st3Title: "Комплексная реализация",
+                st3Desc: "Выполняем черновые, инженерные и чистовые работы с фото- и видеоотчетами на каждом этапе.",
+                st4Title: "Сдача под ключ",
+                st4Desc: "Установка мебели, запуск всех систем, уборка и передача ключей от готового объекта.",
+                bookTag: "Онлайн-запись и SMS",
+                bookTitle: "Забронировать ремонт на даты",
+                bookDesc: "Выберите нужные услуги, укажите даты начала и ориентировочного завершения, и мгновенно отправьте бронирование по SMS или в мессенджер на номер Тараса.",
+                contactHead: "Руководитель бригады",
+                contactTaras: "Тарас",
+                contactPhoneLabel: "Телефон / SMS для заказа",
+                fastChat: "Быстрая связь и SMS:",
+                fNameLabel: "Ваше имя *",
+                fNamePh: "Александр",
+                fPhoneLabel: "Ваш телефон *",
+                fServiceLabel: "Вид работ *",
+                optTurnkey: "Все виды строительных и отделочных работ (под ключ)",
+                optScreed: "Стяжка пола",
+                optDrywall: "Гипсокартонные работы",
+                optPlumbing: "Монтаж / восстановление водоснабжения и водоотведения",
+                optElectric: "Ремонт / замена электропроводки, монтаж щитков",
+                optHvac: "Системы кондиционирования любых типов",
+                optSolar: "Автономное электропитание, СЭС",
+                optFurniture: "Мебель по индивидуальному заказу",
+                fAreaLabel: "Ориентировочная площадь (м²) / Объем",
+                fDateStartLabel: "Дата начала *",
+                fDateEndLabel: "Желаемая дата завершения",
+                fObjectLabel: "Тип объекта",
+                objApt: "Квартира",
+                objHouse: "Частный дом / Коттедж",
+                objComm: "Коммерческое помещение / Офис",
+                fCommentLabel: "Детали заказа (электрика, СЭС, мебель, сантехника и т.д.)",
+                fCommentPh: "Укажите какие работы нужны, адрес объекта или удобное время для звонка...",
+                fSubmitSms: "Забронировать и отправить SMS",
+                fSubmitAll: "Другие способы отправки",
+                succTitle: "Бронирование на даты сформировано!",
+                succDesc: "Нажмите кнопку ниже, чтобы отправить готовое SMS-сообщение или заявку в мессенджер на номер +380 50 386 4160 (Тарас):",
+                sendSms: "Отправить SMS",
+                callNow: "Позвонить",
+                footerSub: "Ремонт под ключ • Стяжка • Гипсокартон • Электрика • Сантехника • Климат • СЭС • Мебель",
+                footerCopy: "© 2026 Бригада Тараса. Все права защищены."
+            },
+            en: {
+                brandSub: "Construction Crew",
+                navServices: "Services",
+                navPortfolio: "Portfolio",
+                navProcess: "Workflow",
+                navBooking: "Booking",
+                navCta: "Book Now",
+                heroBadge: "Full-Cycle Construction & Engineering",
+                heroTitle1: "Flawless",
+                heroTitle2: "Turnkey Euro-Renovation",
+                heroDesc: "All types of premium construction and finishing works: floor screeding, drywall, electrical wiring & panels, water supply & drainage, all types of air conditioning, autonomous solar power (SES), and custom-made furniture.",
+                heroBtnBook: "Book Renovation Dates",
+                tarasName: "(Taras)",
+                stat1: "Warranty on All Works",
+                stat2: "From Rough Build to Furniture",
+                stat3Val: "Turnkey",
+                stat3: "MEP, Solar & Decor",
+                servTag: "Our Expertise",
+                servTitle: "Complete Turnkey Scope",
+                servSub: "We execute every stage of creating a modern, energy-independent, and comfortable home or commercial property with one coordinated team.",
+                s1Title: "Turnkey Construction & Finishing",
+                s1Desc: "All types of construction and finishing works: demolition, layout remodeling, plastering, skimming, painting, tiling, and complete handover.",
+                s2Title: "Floor Screeding",
+                s2Desc: "Laser-flat semi-dry, traditional, and self-leveling floor screed for hardwood, laminate, or porcelain tile. Reinforcement & soundproofing.",
+                s3Title: "Drywall & Gypsum",
+                s3Desc: "Multi-level ceilings, shadow gaps, hidden LED lighting coves and curtain niches, soundproof partitions, and architectural drywall structures.",
+                s4Title: "Water Supply & Drainage",
+                s4Desc: "Installation, replacement, and restoration of water supply and sewage systems, manifold piping, concealed frames, filtration, underfloor heating, and plumbing.",
+                s5Title: "Electrical Wiring & Panels",
+                s5Desc: "Complete repair and replacement of electrical wiring, professional assembly and installation of distribution panels, surge protection, lighting, and grounding.",
+                s6Title: "Air Conditioning Systems",
+                s6Desc: "Design, pre-piping during renovation, and installation of all types of HVAC & air conditioning: split, multi-split, ducted, and cassette systems.",
+                s7Title: "Autonomous Power & Solar (SES)",
+                s7Desc: "Installation of solar power plants (SES), hybrid inverters, LiFePO4 battery storage systems, and automatic transfer switches (ATS) for complete energy independence.",
+                s8Title: "Custom-Made Furniture",
+                s8Desc: "Bespoke cabinet and built-in furniture crafted to exact dimensions: kitchens, walk-in closets, wardrobes, bathroom and living room furniture with premium hardware.",
+                bookService: "Book Service",
+                portTag: "Portfolio",
+                portTitle: "Featured Projects",
+                portSub: "Every project is delivered with precision attention to surface geometry, reliable engineering networks, and refined aesthetics.",
+                p1Cat: "Turnkey & Furniture",
+                p1Title: "Modern Apartments & Custom Furniture",
+                p2Cat: "Drywall & Climate",
+                p2Title: "Multi-Level Ceilings & Concealed HVAC",
+                p3Cat: "Screed & Flooring",
+                p3Title: "Laser-Flat Base for Parquet & Tile",
+                p4Cat: "Electrical & Panels",
+                p4Title: "Distribution Panels & Rewiring",
+                p5Cat: "Solar & Backup Power",
+                p5Title: "Solar Power Plants & Autonomous Backup",
+                p6Cat: "Plumbing & Bathrooms",
+                p6Title: "Engineering Plumbing & Porcelain Tile",
+                procTag: "How We Work",
+                procTitle: "4 Steps to Your Ideal Renovation",
+                st1Title: "Date Reservation",
+                st1Desc: "Select your dates below and send a booking via SMS or messenger directly to Taras. We visit for measurements.",
+                st2Title: "Estimate & Design",
+                st2Desc: "Transparent calculation for construction, electrical, plumbing, HVAC, solar power, and custom furniture with zero hidden fees.",
+                st3Title: "Integrated Execution",
+                st3Desc: "Rough works, MEP engineering, and fine finishes with photo and video progress reports at every stage.",
+                st4Title: "Turnkey Handover",
+                st4Desc: "Furniture installation, commissioning of all systems, cleanup, and handing over the keys.",
+                bookTag: "Online Reservation & SMS",
+                bookTitle: "Book Renovation Dates",
+                bookDesc: "Choose the required services, select your start and target completion dates, and instantly send your booking via SMS or messenger to Taras.",
+                contactHead: "Crew Lead",
+                contactTaras: "Taras",
+                contactPhoneLabel: "Phone / SMS for Orders",
+                fastChat: "Instant messaging & SMS:",
+                fNameLabel: "Your Name *",
+                fNamePh: "Alexander",
+                fPhoneLabel: "Your Phone *",
+                fServiceLabel: "Service Type *",
+                optTurnkey: "All Construction & Finishing Works (Turnkey)",
+                optScreed: "Floor Screeding",
+                optDrywall: "Drywall & Gypsum Works",
+                optPlumbing: "Water Supply & Drainage Installation / Restoration",
+                optElectric: "Electrical Wiring Repair / Replacement & Panels",
+                optHvac: "All Types of Air Conditioning Systems",
+                optSolar: "Autonomous Power Supply & Solar (SES)",
+                optFurniture: "Custom-Made Furniture",
+                fAreaLabel: "Approx. Area (m²) / Scope",
+                fDateStartLabel: "Start Date *",
+                fDateEndLabel: "Target End Date",
+                fObjectLabel: "Property Type",
+                objApt: "Apartment",
+                objHouse: "Private House / Villa",
+                objComm: "Commercial Space / Office",
+                fCommentLabel: "Order Details (electrical, solar, furniture, plumbing, etc.)",
+                fCommentPh: "Specify required works, property address, or best time to call...",
+                fSubmitSms: "Book & Send SMS",
+                fSubmitAll: "Other Sending Options",
+                succTitle: "Date Booking Ready!",
+                succDesc: "Click below to send the pre-filled SMS or messenger booking directly to +380 50 386 4160 (Taras):",
+                sendSms: "Send SMS",
+                callNow: "Call Now",
+                footerSub: "Turnkey Renovation • Screed • Drywall • Electrical • Plumbing • HVAC • Solar • Custom Furniture",
+                footerCopy: "© 2026 Taras Construction Crew. All rights reserved."
+            },
+            pt: {
+                brandSub: "Equipa de Construção",
+                navServices: "Serviços",
+                navPortfolio: "Portfólio",
+                navProcess: "Etapas",
+                navBooking: "Reserva",
+                navCta: "Reservar",
+                heroBadge: "Ciclo Completo de Construção e Engenharia",
+                heroTitle1: "Impecável",
+                heroTitle2: "Remodelação Chave na Mão",
+                heroDesc: "Todos os tipos de obras e acabamentos de luxo: betonilha, pladur, eletricidade e quadros elétricos, abastecimento de água e esgotos, climatização, energia solar autónoma (SES) e mobiliário por medida.",
+                heroBtnBook: "Reservar Datas da Obra",
+                tarasName: "(Taras)",
+                stat1: "Garantia em Todos os Trabalhos",
+                stat2: "Da Obra Tosca ao Mobiliário",
+                stat3Val: "Chave na Mão",
+                stat3: "Engenharia, Solar e Decoração",
+                servTag: "Especialidades",
+                servTitle: "Gama Completa Chave na Mão",
+                servSub: "Executamos todas as etapas para criar uma habitação ou espaço comercial moderno, energeticamente independente e confortável.",
+                s1Title: "Construção e Remodelação Chave na Mão",
+                s1Desc: "Todos os tipos de construção e acabamentos: demolição, redistribuição, estuque, barramento, pintura, cerâmica e entrega completa.",
+                s2Title: "Betonilha e Regularização",
+                s2Desc: "Betonilha semi-seca, tradicional e autonivelante perfeitamente plana para pavimento flutuante, parquet ou cerâmica. Isolamento acústico.",
+                s3Title: "Trabalhos em Pladur",
+                s3Desc: "Tetos falsos multinível, alhetas de sombra, sancas ocultas para LED e cortinados, divisórias acústicas e estruturas arquitetónicas.",
+                s4Title: "Águas e Saneamento",
+                s4Desc: "Instalação, substituição e restauro de redes de abastecimento de água e esgotos, coletores, autoclismos embutidos, filtragem e piso radiante.",
+                s5Title: "Eletricidade e Quadros Elétricos",
+                s5Desc: "Reparação e substituição completa de cablagem elétrica, montagem de quadros de distribuição, proteções, iluminação e terra.",
+                s6Title: "Sistemas de Ar Condicionado",
+                s6Desc: "Projeto, pré-instalação em obra e montagem de sistemas de ar condicionado de todos os tipos: split, multi-split, condutas e cassete.",
+                s7Title: "Energia Autónoma e Solar (SES)",
+                s7Desc: "Instalação de centrais solares (SES), inversores híbridos, baterias (LiFePO4) e comutação automática de reserva para total independência energética.",
+                s8Title: "Mobiliário por Medida",
+                s8Desc: "Fabrico de móveis planeados e embutidos por encomenda: cozinhas, closets, roupeiros, móveis de casa de banho e sala com ferragens premium.",
+                bookService: "Reservar",
+                portTag: "Portfólio",
+                portTitle: "Projetos Realizados",
+                portSub: "Cada obra é executada com precisão milimétrica nas superfícies, fiabilidade das redes técnicas e estética superior.",
+                p1Cat: "Chave na Mão e Móveis",
+                p1Title: "Apartamentos Modernos e Mobiliário por Medida",
+                p2Cat: "Pladur e Climatização",
+                p2Title: "Tetos Multinível e Ar Condicionado Oculto",
+                p3Cat: "Betonilha e Pavimento",
+                p3Title: "Base Perfeita para Parquet e Cerâmica",
+                p4Cat: "Eletricidade e Quadros",
+                p4Title: "Montagem de Quadros Elétricos e Cablagem",
+                p5Cat: "Energia Solar e Autonomia",
+                p5Title: "Centrais Solares e Energia de Reserva",
+                p6Cat: "Águas e Casas de Banho",
+                p6Title: "Canalização Técnica e Grés Porcelânico",
+                procTag: "Como Trabalhamos",
+                procTitle: "4 Passos para a Remodelação Ideal",
+                st1Title: "Reserva de Datas",
+                st1Desc: "Escolha as datas abaixo e envie o pedido por SMS ou mensagem ao Taras. Visitamos o local para medições.",
+                st2Title: "Orçamento e Projeto",
+                st2Desc: "Cálculo detalhado para construção, eletricidade, águas, climatização, solar e móveis por medida sem custos ocultos.",
+                st3Title: "Execução Integrada",
+                st3Desc: "Obra tosca, engenharia e acabamentos finos com relatórios regulares por foto e vídeo.",
+                st4Title: "Entrega Chave na Mão",
+                st4Desc: "Montagem de mobiliário, arranque de todos os sistemas, limpeza e entrega das chaves.",
+                bookTag: "Agendamento Online e SMS",
+                bookTitle: "Reservar Remodelação por Datas",
+                bookDesc: "Selecione os serviços pretendidos, indique as datas de início e conclusão prevista, e envie imediatamente por SMS ou mensagem para o Taras.",
+                contactHead: "Chefe de Equipa",
+                contactTaras: "Taras",
+                contactPhoneLabel: "Telefone / SMS para Pedidos",
+                fastChat: "Contacto rápido e SMS:",
+                fNameLabel: "O seu nome *",
+                fNamePh: "Alexandre",
+                fPhoneLabel: "O seu telefone *",
+                fServiceLabel: "Tipo de serviço *",
+                optTurnkey: "Todos os trabalhos de construção e acabamentos (Chave na Mão)",
+                optScreed: "Betonilha / Regularização de Piso",
+                optDrywall: "Trabalhos em Pladur (Gesso Cartonado)",
+                optPlumbing: "Instalação / restauro de água e esgotos",
+                optElectric: "Reparação / substituição elétrica e quadros",
+                optHvac: "Sistemas de ar condicionado de todos os tipos",
+                optSolar: "Alimentação autónoma, Energia Solar (SES)",
+                optFurniture: "Mobiliário por encomenda individual",
+                fAreaLabel: "Área aproximada (m²) / Volume",
+                fDateStartLabel: "Data de início *",
+                fDateEndLabel: "Data prevista de conclusão",
+                fObjectLabel: "Tipo de imóvel",
+                objApt: "Apartamento",
+                objHouse: "Moradia / Vivenda",
+                objComm: "Espaço Comercial / Escritório",
+                fCommentLabel: "Detalhes do pedido (eletricidade, solar, móveis, águas, etc.)",
+                fCommentPh: "Indique os trabalhos pretendidos, morada ou melhor hora para contacto...",
+                fSubmitSms: "Reservar e Enviar SMS",
+                fSubmitAll: "Outras Opções de Envio",
+                succTitle: "Reserva de Datas Pronta!",
+                succDesc: "Clique abaixo para enviar a mensagem SMS ou pedido por mensageiro para +380 50 386 4160 (Taras):",
+                sendSms: "Enviar SMS",
+                callNow: "Ligar Agora",
+                footerSub: "Chave na Mão • Betonilha • Pladur • Eletricidade • Águas • Climatização • Solar • Móveis",
+                footerCopy: "© 2026 Equipa Taras. Todos os direitos reservados."
+            },
+            fr: {
+                brandSub: "Équipe de Rénovation",
+                navServices: "Services",
+                navPortfolio: "Réalisations",
+                navProcess: "Étapes",
+                navBooking: "Réservation",
+                navCta: "Réserver",
+                heroBadge: "Cycle Complet de Construction et Ingénierie",
+                heroTitle1: "L'Excellence de la",
+                heroTitle2: "Rénovation Clé en Main",
+                heroDesc: "Tous travaux de construction et finitions haut de gamme : chape de sol, placo, électricité et tableaux électriques, plomberie et évacuation, climatisation tous types, alimentation autonome solaire (SES) et mobilier sur mesure.",
+                heroBtnBook: "Réserver des Dates",
+                tarasName: "(Taras)",
+                stat1: "Garantie sur Tous Travaux",
+                stat2: "Du Gros Œuvre au Mobilier",
+                stat3Val: "Clé en Main",
+                stat3: "Ingénierie, Solaire & Décor",
+                servTag: "Nos Spécialités",
+                servTitle: "Prestations Complètes Clé en Main",
+                servSub: "Nous réalisons toutes les étapes pour créer un logement ou local professionnel moderne, autonome en énergie et confortable.",
+                s1Title: "Construction & Rénovation Clé en Main",
+                s1Desc: "Tous types de travaux de construction et finition : démolition, agencement, enduit, ratissage, peinture, carrelage et livraison complète.",
+                s2Title: "Chape de Sol",
+                s2Desc: "Chape sèche, traditionnelle et ragréage autolissant parfaitement plan pour parquet, stratifié ou carrelage. Isolation phonique.",
+                s3Title: "Placo & Plâtrerie",
+                s3Desc: "Faux plafonds multi-niveaux, joints creux, niches LED et coffrages rideaux cachés, cloisons acoustiques et ouvrages architecturaux.",
+                s4Title: "Eau & Assainissement",
+                s4Desc: "Installation, remplacement et rénovation des réseaux d'eau et d'évacuation, nourrices, bâti-supports, filtration et plancher chauffant.",
+                s5Title: "Électricité & Tableaux",
+                s5Desc: "Rénovation et remplacement complet du câblage électrique, assemblage et pose de tableaux électriques, protections, éclairage et mise à la terre.",
+                s6Title: "Systèmes de Climatisation",
+                s6Desc: "Étude, passage des liaisons frigorifiques en cours de chantier et pose de climatisations tous types : split, multi-split, gainable et cassette.",
+                s7Title: "Alimentation Autonome & Solaire (SES)",
+                s7Desc: "Installation de centrales solaires (SES), onduleurs hybrides, batteries (LiFePO4) et inverseurs de source automatiques pour une autonomie totale.",
+                s8Title: "Mobilier sur Mesure",
+                s8Desc: "Fabrication de mobilier sur commande aux dimensions exactes : cuisines, dressings, placards intégrés, meubles de salle de bain et salon haut de gamme.",
+                bookService: "Réserver",
+                portTag: "Portfolio",
+                portTitle: "Nos Réalisations",
+                portSub: "Chaque chantier est réalisé avec une précision chirurgicale sur les surfaces, la fiabilité des réseaux et l'esthétique.",
+                p1Cat: "Clé en Main & Mobilier",
+                p1Title: "Appartements Modernes et Mobilier sur Mesure",
+                p2Cat: "Placo & Climatisation",
+                p2Title: "Plafonds Multi-Niveaux et Climatisation Gainable",
+                p3Cat: "Chape & Sols",
+                p3Title: "Planéité Parfaite pour Parquet et Carrelage",
+                p4Cat: "Électricité & Tableaux",
+                p4Title: "Pose de Tableaux Électriques et Câblage",
+                p5Cat: "Solaire & Autonomie",
+                p5Title: "Centrales Solaires et Alimentation de Secours",
+                p6Cat: "Plomberie & Salles de Bain",
+                p6Title: "Plomberie Technique et Grès Cérame",
+                procTag: "Notre Méthode",
+                procTitle: "4 Étapes vers Votre Rénovation Idéale",
+                st1Title: "Réservation des Dates",
+                st1Desc: "Choisissez vos dates ci-dessous et envoyez la demande par SMS ou messagerie à Taras. Déplacement pour relevés.",
+                st2Title: "Devis & Projet",
+                st2Desc: "Chiffrage transparent pour construction, électricité, plomberie, climatisation, solaire et mobilier sur mesure sans frais cachés.",
+                st3Title: "Réalisation Complète",
+                st3Desc: "Gros œuvre, réseaux techniques et finitions avec suivi photo et vidéo à chaque étape.",
+                st4Title: "Livraison Clé en Main",
+                st4Desc: "Pose du mobilier, mise en service des installations, nettoyage et remise des clés.",
+                bookTag: "Réservation en Ligne & SMS",
+                bookTitle: "Réserver vos Dates de Travaux",
+                bookDesc: "Sélectionnez les prestations souhaitées, indiquez les dates de début et de fin prévue, et envoyez instantanément par SMS ou messagerie à Taras.",
+                contactHead: "Chef d'équipe",
+                contactTaras: "Taras",
+                contactPhoneLabel: "Téléphone / SMS Commandes",
+                fastChat: "Contact rapide & SMS :",
+                fNameLabel: "Votre nom *",
+                fNamePh: "Alexandre",
+                fPhoneLabel: "Votre téléphone *",
+                fServiceLabel: "Type de travaux *",
+                optTurnkey: "Tous travaux de construction et finition (Clé en Main)",
+                optScreed: "Chape de Sol / Ragréage",
+                optDrywall: "Travaux de Placo / Plâtrerie",
+                optPlumbing: "Installation / rénovation eau et évacuation",
+                optElectric: "Rénovation électrique et pose de tableaux",
+                optHvac: "Systèmes de climatisation tous types",
+                optSolar: "Alimentation autonome, Solaire (SES)",
+                optFurniture: "Mobilier sur commande individuelle",
+                fAreaLabel: "Surface estimée (m²) / Volume",
+                fDateStartLabel: "Date de début *",
+                fDateEndLabel: "Date de fin souhaitée",
+                fObjectLabel: "Type de bien",
+                objApt: "Appartement",
+                objHouse: "Maison / Villa",
+                objComm: "Local Commercial / Bureau",
+                fCommentLabel: "Détails de la commande (électricité, solaire, mobilier, plomberie...)",
+                fCommentPh: "Précisez les travaux souhaités, l'adresse ou vos disponibilités...",
+                fSubmitSms: "Réserver et Envoyer SMS",
+                fSubmitAll: "Autres Modes d'Envoi",
+                succTitle: "Réservation de Dates Prête !",
+                succDesc: "Cliquez ci-dessous pour envoyer le SMS pré-rempli ou le message au +380 50 386 4160 (Taras) :",
+                sendSms: "Envoyer SMS",
+                callNow: "Appeler",
+                footerSub: "Clé en Main • Chape • Placo • Électricité • Plomberie • Climatisation • Solaire • Mobilier",
+                footerCopy: "© 2026 Équipe Taras. Tous droits réservés."
+            }
+        };
+
+        const langSelect = document.getElementById('langSelect');
+
+        function setLanguage(lang) {
+            const dict = translations[lang] || translations.uk;
+            document.documentElement.lang = lang;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (dict[key]) {
+                    el.placeholder = dict[key];
+                }
+            });
+        }
+
+        langSelect.addEventListener('change', (e) => {
+            setLanguage(e.target.value);
+        });
+
+        // Pre-select service when clicking "Book" on a service card
+        function selectService(serviceVal) {
+            const select = document.getElementById('serviceType');
+            if (select) {
+                select.value = serviceVal;
+            }
+        }
+
+        // Set minimum date to today and sync end date min
+        const startDateInput = document.getElementById('startDate');
+        const endDateInput = document.getElementById('endDate');
+        if (startDateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            startDateInput.setAttribute('min', today);
+            if (endDateInput) {
+                endDateInput.setAttribute('min', today);
+                startDateInput.addEventListener('change', () => {
+                    if (startDateInput.value) {
+                        endDateInput.setAttribute('min', startDateInput.value);
+                        if (endDateInput.value && endDateInput.value < startDateInput.value) {
+                            endDateInput.value = startDateInput.value;
+                        }
+                    }
+                });
+            }
+        }
+
+        // Handle Booking Form Submission (with SMS & Messenger links)
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const submitter = e.submitter;
+            const action = submitter ? submitter.getAttribute('data-action') : 'options';
+
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const serviceSelect = document.getElementById('serviceType');
+            const serviceText = serviceSelect.options[serviceSelect.selectedIndex].text;
+            const area = document.getElementById('areaSize').value.trim() || '—';
+            const startDate = document.getElementById('startDate').value || '—';
+            const endDate = document.getElementById('endDate').value || '—';
+            const objSelect = document.getElementById('objectType');
+            const objText = objSelect.options[objSelect.selectedIndex].text;
+            const comment = document.getElementById('clientComment').value.trim() || '—';
+
+            const dateRange = endDate !== '—' ? `${startDate} — ${endDate}` : startDate;
+
+            const message = 
+`БРОНЮВАННЯ РЕМОНТУ (ELITE BUILD)
+Ім'я: ${name}
+Тел: ${phone}
+Роботи: ${serviceText}
+Об'єкт: ${objText} (${area})
+Дати: ${dateRange}
+Деталі: ${comment}`;
+
+            const encodedMsg = encodeURIComponent(message);
+            const targetPhone = '380503864160';
+
+            // Detect iOS vs Android/Desktop for proper SMS URI separator
+            const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+            const smsSeparator = isIOS ? '&' : '?';
+            const smsHref = `sms:+${targetPhone}${smsSeparator}body=${encodedMsg}`;
+
+            document.getElementById('smsSendLink').href = smsHref;
+            document.getElementById('waSendLink').href = `https://wa.me/${targetPhone}?text=${encodedMsg}`;
+            document.getElementById('tgSendLink').href = `https://t.me/+${targetPhone}?text=${encodedMsg}`;
+
+            const successPanel = document.getElementById('bookingSuccess');
+            successPanel.classList.remove('hidden');
+            successPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            // If user clicked the primary "Book & Send SMS" button, immediately trigger SMS app
+            if (action === 'sms') {
+                window.location.href = smsHref;
+            }
+        });
+    </script>
+</body>
+</html>
