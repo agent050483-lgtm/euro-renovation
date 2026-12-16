@@ -34,6 +34,8 @@
         body {
             background-color: #080A0D;
             color: #F3F4F6;
+            font-size: 17px;
+            line-height: 1.65;
             overflow-x: hidden;
         }
 
@@ -276,6 +278,24 @@
             filter: invert(1);
             cursor: pointer;
         }
+    
+        /* Fullscreen Portfolio Gallery Modal */
+        .fullscreen-gallery {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(5, 7, 10, 0.97);
+            backdrop-filter: blur(18px);
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px 20px 24px;
+            overflow-y: auto;
+        }
+        .fullscreen-gallery.active {
+            display: flex;
+        }
+
     </style>
 </head>
 <body class="antialiased selection:bg-gold selection:text-dark luxury-bg-pattern">
@@ -379,7 +399,7 @@
                         <span class="gold-gradient-text block sm:inline" data-i18n="heroTitle2">Reforma Integral Llave en Mano</span>
                     </h1>
 
-                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed mb-8 font-light max-w-2xl" data-i18n="heroDesc">
+                    <p class="text-gray-200 text-lg sm:text-xl leading-relaxed mb-8 font-normal max-w-2xl" data-i18n="heroDesc">
                         Todo tipo de trabajos de construcción y acabados de alta gama: solera y nivelación de suelos, pladur, electricidad y cuadros eléctricos, fontanería y saneamiento, climatización de todo tipo, energía solar autónoma (SES) y mobiliario a medida.
                     </p>
 
@@ -460,19 +480,19 @@
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
                 <div class="p-3">
                     <div class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text">100%</div>
-                    <div class="text-xs sm:text-sm text-gray-300 mt-1" data-i18n="stat1">Garantía oficial de calidad</div>
+                    <div class="text-sm sm:text-base text-gray-200 mt-1 font-medium" data-i18n="stat1">Garantía oficial de calidad</div>
                 </div>
                 <div class="p-3 lg:border-l border-gold/15">
                     <div class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text">360°</div>
-                    <div class="text-xs sm:text-sm text-gray-300 mt-1" data-i18n="stat2">De la solera al mobiliario</div>
+                    <div class="text-sm sm:text-base text-gray-200 mt-1 font-medium" data-i18n="stat2">De la solera al mobiliario</div>
                 </div>
                 <div class="p-3 lg:border-l border-gold/15">
                     <div class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text" data-i18n="stat3Val">Solar + ATS</div>
-                    <div class="text-xs sm:text-sm text-gray-300 mt-1" data-i18n="stat3">Autonomía energética total</div>
+                    <div class="text-sm sm:text-base text-gray-200 mt-1 font-medium" data-i18n="stat3">Autonomía energética total</div>
                 </div>
                 <div class="p-3 lg:border-l border-gold/15">
                     <div class="font-serif text-2xl sm:text-3xl font-bold gold-gradient-text">24/7</div>
-                    <div class="text-xs sm:text-sm text-gray-300 mt-1" data-i18n="stat4">Informes foto y vídeo de obra</div>
+                    <div class="text-sm sm:text-base text-gray-200 mt-1 font-medium" data-i18n="stat4">Informes foto y vídeo de obra</div>
                 </div>
             </div>
         </div>
@@ -489,7 +509,7 @@
                     <span class="diamond"></span>
                     <span class="line"></span>
                 </div>
-                <p class="text-gray-400 text-sm sm:text-base mt-3" data-i18n="servSub">Ejecutamos todas las etapas para crear una vivienda o local comercial moderno, autónomo en energía y confortable con un único equipo coordinado.</p>
+                <p class="text-gray-300 text-base sm:text-lg leading-relaxed mt-3" data-i18n="servSub">Ejecutamos todas las etapas para crear una vivienda o local comercial moderno, autónomo en energía y confortable con un único equipo coordinado.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -499,8 +519,8 @@
                         <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/35 flex items-center justify-center text-gold text-xl mb-5 shadow-inner">
                             <i class="fa-solid fa-key"></i>
                         </div>
-                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s1Title">Construcción y reforma llave en mano</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s1Desc">Todo tipo de trabajos de construcción y acabados: demolición, redistribución, enfoscado, enlucido, pintura, alicatado y entrega completa del proyecto.</p>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2.5" data-i18n="s1Title">Construcción y reforma llave en mano</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="s1Desc">Todo tipo de trabajos de construcción y acabados: demolición, redistribución, enfoscado, enlucido, pintura, alicatado y entrega completa del proyecto.</p>
                     </div>
                     <a href="#booking" onclick="selectService('turnkey')" class="btn-luxury-outline text-gold hover:text-white text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-sm flex items-center justify-between">
                         <span data-i18n="bookService">Reservar</span>
@@ -514,8 +534,8 @@
                         <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/35 flex items-center justify-center text-gold text-xl mb-5">
                             <i class="fa-solid fa-layer-group"></i>
                         </div>
-                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s2Title">Solera y nivelación de suelos</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s2Desc">Solera semiseca, tradicional y autonivelante perfectamente plana con nivel láser para parquet, tarima o porcelánico. Armado y aislamiento acústico.</p>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2.5" data-i18n="s2Title">Solera y nivelación de suelos</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="s2Desc">Solera semiseca, tradicional y autonivelante perfectamente plana con nivel láser para parquet, tarima o porcelánico. Armado y aislamiento acústico.</p>
                     </div>
                     <a href="#booking" onclick="selectService('screed')" class="btn-luxury-outline text-gold hover:text-white text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-sm flex items-center justify-between">
                         <span data-i18n="bookService">Reservar</span>
@@ -529,8 +549,8 @@
                         <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/35 flex items-center justify-center text-gold text-xl mb-5">
                             <i class="fa-solid fa-ruler-combined"></i>
                         </div>
-                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s3Title">Trabajos de pladur y tabiquería</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s3Desc">Falsos techos multinivel, foseados perimetrales, candilejas ocultas para iluminación LED y cortineros, tabiques insonorizados y estructuras arquitectónicas.</p>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2.5" data-i18n="s3Title">Trabajos de pladur y tabiquería</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="s3Desc">Falsos techos multinivel, foseados perimetrales, candilejas ocultas para iluminación LED y cortineros, tabiques insonorizados y estructuras arquitectónicas.</p>
                     </div>
                     <a href="#booking" onclick="selectService('drywall')" class="btn-luxury-outline text-gold hover:text-white text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-sm flex items-center justify-between">
                         <span data-i18n="bookService">Reservar</span>
@@ -544,8 +564,8 @@
                         <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/35 flex items-center justify-center text-gold text-xl mb-5">
                             <i class="fa-solid fa-faucet-drip"></i>
                         </div>
-                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s4Title">Fontanería y saneamiento</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s4Desc">Instalación, sustitución y rehabilitación de redes de agua potable y desagües, colectores, cisternas empotradas, filtración, suelo radiante y sanitarios.</p>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2.5" data-i18n="s4Title">Fontanería y saneamiento</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="s4Desc">Instalación, sustitución y rehabilitación de redes de agua potable y desagües, colectores, cisternas empotradas, filtración, suelo radiante y sanitarios.</p>
                     </div>
                     <a href="#booking" onclick="selectService('plumbing')" class="btn-luxury-outline text-gold hover:text-white text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-sm flex items-center justify-between">
                         <span data-i18n="bookService">Reservar</span>
@@ -559,8 +579,8 @@
                         <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/35 flex items-center justify-center text-gold text-xl mb-5">
                             <i class="fa-solid fa-bolt"></i>
                         </div>
-                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s5Title">Electricidad y cuadros eléctricos</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s5Desc">Reparación y sustitución integral de cableado eléctrico, montaje profesional de cuadros eléctricos, protecciones contra sobretensiones, iluminación y toma de tierra.</p>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2.5" data-i18n="s5Title">Electricidad y cuadros eléctricos</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="s5Desc">Reparación y sustitución integral de cableado eléctrico, montaje profesional de cuadros eléctricos, protecciones contra sobretensiones, iluminación y toma de tierra.</p>
                     </div>
                     <a href="#booking" onclick="selectService('electric')" class="btn-luxury-outline text-gold hover:text-white text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-sm flex items-center justify-between">
                         <span data-i18n="bookService">Reservar</span>
@@ -574,8 +594,8 @@
                         <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/35 flex items-center justify-center text-gold text-xl mb-5">
                             <i class="fa-solid fa-snowflake"></i>
                         </div>
-                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s6Title">Sistemas de climatización</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s6Desc">Diseño, preinstalación en obra e instalación de aire acondicionado de todo tipo: sistemas split, multi-split, por conductos y tipo cassette.</p>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2.5" data-i18n="s6Title">Sistemas de climatización</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="s6Desc">Diseño, preinstalación en obra e instalación de aire acondicionado de todo tipo: sistemas split, multi-split, por conductos y tipo cassette.</p>
                     </div>
                     <a href="#booking" onclick="selectService('hvac')" class="btn-luxury-outline text-gold hover:text-white text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-sm flex items-center justify-between">
                         <span data-i18n="bookService">Reservar</span>
@@ -589,8 +609,8 @@
                         <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/35 flex items-center justify-center text-gold text-xl mb-5">
                             <i class="fa-solid fa-solar-panel"></i>
                         </div>
-                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s7Title">Energía autónoma y placas solares</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s7Desc">Instalación de centrales solares fotovoltaicas (SES), inversores híbridos, baterías de litio (LiFePO4) y conmutación automática de respaldo (ATS).</p>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2.5" data-i18n="s7Title">Energía autónoma y placas solares</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="s7Desc">Instalación de centrales solares fotovoltaicas (SES), inversores híbridos, baterías de litio (LiFePO4) y conmutación automática de respaldo (ATS).</p>
                     </div>
                     <a href="#booking" onclick="selectService('solar')" class="btn-luxury-outline text-gold hover:text-white text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-sm flex items-center justify-between">
                         <span data-i18n="bookService">Reservar</span>
@@ -604,8 +624,8 @@
                         <div class="w-12 h-12 rounded-sm bg-gold/10 border border-gold/35 flex items-center justify-center text-gold text-xl mb-5">
                             <i class="fa-solid fa-couch"></i>
                         </div>
-                        <h3 class="font-serif text-lg font-bold text-white mb-2.5" data-i18n="s8Title">Mobiliario a medida</h3>
-                        <p class="text-gray-400 text-xs sm:text-sm leading-relaxed mb-6" data-i18n="s8Desc">Fabricación de muebles empotrados y a medida según diseño personalizado: cocinas, vestidores, armarios, muebles de baño y salón con herrajes premium.</p>
+                        <h3 class="font-serif text-xl font-bold text-white mb-2.5" data-i18n="s8Title">Mobiliario a medida</h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed mb-6" data-i18n="s8Desc">Fabricación de muebles empotrados y a medida según diseño personalizado: cocinas, vestidores, armarios, muebles de baño y salón con herrajes premium.</p>
                     </div>
                     <a href="#booking" onclick="selectService('furniture')" class="btn-luxury-outline text-gold hover:text-white text-xs font-bold uppercase tracking-wider py-2.5 px-4 rounded-sm flex items-center justify-between">
                         <span data-i18n="bookService">Reservar</span>
@@ -616,108 +636,191 @@
         </div>
     </section>
 
-    <!-- PORTFOLIO SECTION (Easy to replace photos) -->
+    <!-- PORTFOLIO SECTION (4 photos per work category, opens in Fullscreen) -->
     <section id="portfolio" class="py-20 lg:py-28 bg-[#0C0F15] border-y border-gold/15">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-gold text-xs font-bold uppercase tracking-[0.28em]" data-i18n="portTag">Portafolio NOVAFORMA BCN</span>
+                <span class="text-gold text-xs sm:text-sm font-bold uppercase tracking-[0.28em]" data-i18n="portTag">Portafolio NOVAFORMA BCN</span>
                 <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3" data-i18n="portTitle">Ejemplos de Nuestros Proyectos</h2>
                 <div class="gold-divider">
                     <span class="line"></span>
                     <span class="diamond"></span>
                     <span class="line"></span>
                 </div>
-                <p class="text-gray-400 text-sm sm:text-base mt-3" data-i18n="portSub">
+                <p class="text-gray-300 text-base sm:text-lg mt-3" data-i18n="portSub">
                     Cada obra se ejecuta con precisión milimétrica en la geometría de superficies, fiabilidad de las redes técnicas y una estética impecable.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- Photo 1 -->
-                <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
-                    <!-- [PHOTO_PORTFOLIO_1]: Заміни на своє фото (наприклад: src="work1.jpg") -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="portfolioGrid">
+                <!-- Project 1 (4 photos) -->
+                <div onclick="openFullscreenGallery(0)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFullscreenGallery(0)" class="group cursor-pointer relative overflow-hidden rounded-sm bg-card border border-gold/25 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85" 
                          alt="Reforma integral y mobiliario a medida" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
-                    <div class="absolute top-4 right-4 w-9 h-9 rounded-full bg-dark/70 border border-gold/40 flex items-center justify-center text-gold opacity-0 group-hover:opacity-100 transition">
-                        <i class="fa-solid fa-expand text-xs"></i>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/45 to-transparent opacity-95"></div>
+                    <div class="absolute top-4 left-4 px-3 py-1 rounded-sm bg-dark/85 border border-gold/40 text-gold text-xs font-bold flex items-center space-x-1.5">
+                        <i class="fa-solid fa-images"></i>
+                        <span>4 <span data-i18n="photosCountLabel">fotos</span></span>
                     </div>
-                    <div class="absolute bottom-0 left-0 p-6">
-                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p1Cat">Llave en mano y muebles</span>
-                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p1Title">Apartamentos modernos y mobiliario a medida</h3>
+                    <div class="absolute top-4 right-4 px-3 py-1.5 rounded-sm bg-gold text-dark font-bold text-xs flex items-center space-x-1.5 shadow-lg">
+                        <i class="fa-solid fa-expand"></i>
+                        <span data-i18n="openFullscreenLabel">Pantalla completa</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-gold text-xs sm:text-sm uppercase tracking-widest font-semibold" data-i18n="p1Cat">Llave en mano y muebles</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-1" data-i18n="p1Title">Cocinas de diseño y mobiliario a medida</h3>
                     </div>
                 </div>
 
-                <!-- Photo 2 -->
-                <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
-                    <!-- [PHOTO_PORTFOLIO_2]: Заміни на своє фото (наприклад: src="work2.jpg") -->
+                <!-- Project 2 (4 photos) -->
+                <div onclick="openFullscreenGallery(1)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFullscreenGallery(1)" class="group cursor-pointer relative overflow-hidden rounded-sm bg-card border border-gold/25 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85" 
                          alt="Techos de pladur y climatización oculta" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
-                    <div class="absolute bottom-0 left-0 p-6">
-                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p2Cat">Pladur y climatización</span>
-                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p2Title">Techos multinivel y aire acondicionado por conductos</h3>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/45 to-transparent opacity-95"></div>
+                    <div class="absolute top-4 left-4 px-3 py-1 rounded-sm bg-dark/85 border border-gold/40 text-gold text-xs font-bold flex items-center space-x-1.5">
+                        <i class="fa-solid fa-images"></i>
+                        <span>4 <span data-i18n="photosCountLabel">fotos</span></span>
+                    </div>
+                    <div class="absolute top-4 right-4 px-3 py-1.5 rounded-sm bg-gold text-dark font-bold text-xs flex items-center space-x-1.5 shadow-lg">
+                        <i class="fa-solid fa-expand"></i>
+                        <span data-i18n="openFullscreenLabel">Pantalla completa</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-gold text-xs sm:text-sm uppercase tracking-widest font-semibold" data-i18n="p2Cat">Pladur y climatización</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-1" data-i18n="p2Title">Techos multinivel con LED oculto y aire por conductos</h3>
                     </div>
                 </div>
 
-                <!-- Photo 3 -->
-                <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
-                    <!-- [PHOTO_PORTFOLIO_3]: Заміни на своє фото (наприклад: src="work3.jpg") -->
+                <!-- Project 3 (4 photos) -->
+                <div onclick="openFullscreenGallery(2)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFullscreenGallery(2)" class="group cursor-pointer relative overflow-hidden rounded-sm bg-card border border-gold/25 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85" 
                          alt="Solera perfecta y colocación de suelos" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
-                    <div class="absolute bottom-0 left-0 p-6">
-                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p3Cat">Solera y pavimentos</span>
-                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p3Title">Nivelación láser perfecta para parquet y porcelánico</h3>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/45 to-transparent opacity-95"></div>
+                    <div class="absolute top-4 left-4 px-3 py-1 rounded-sm bg-dark/85 border border-gold/40 text-gold text-xs font-bold flex items-center space-x-1.5">
+                        <i class="fa-solid fa-images"></i>
+                        <span>4 <span data-i18n="photosCountLabel">fotos</span></span>
+                    </div>
+                    <div class="absolute top-4 right-4 px-3 py-1.5 rounded-sm bg-gold text-dark font-bold text-xs flex items-center space-x-1.5 shadow-lg">
+                        <i class="fa-solid fa-expand"></i>
+                        <span data-i18n="openFullscreenLabel">Pantalla completa</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-gold text-xs sm:text-sm uppercase tracking-widest font-semibold" data-i18n="p3Cat">Solera y pavimentos</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-1" data-i18n="p3Title">Nivelación láser perfecta para parquet y porcelánico</h3>
                     </div>
                 </div>
 
-                <!-- Photo 4 -->
-                <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
-                    <!-- [PHOTO_PORTFOLIO_4]: Заміни на своє фото (наприклад: src="work4.jpg") -->
+                <!-- Project 4 (4 photos) -->
+                <div onclick="openFullscreenGallery(3)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFullscreenGallery(3)" class="group cursor-pointer relative overflow-hidden rounded-sm bg-card border border-gold/25 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85" 
                          alt="Montaje de cuadros eléctricos y cableado" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
-                    <div class="absolute bottom-0 left-0 p-6">
-                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p4Cat">Electricidad y cuadros</span>
-                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p4Title">Montaje de cuadros eléctricos y cableado nuevo</h3>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/45 to-transparent opacity-95"></div>
+                    <div class="absolute top-4 left-4 px-3 py-1 rounded-sm bg-dark/85 border border-gold/40 text-gold text-xs font-bold flex items-center space-x-1.5">
+                        <i class="fa-solid fa-images"></i>
+                        <span>4 <span data-i18n="photosCountLabel">fotos</span></span>
+                    </div>
+                    <div class="absolute top-4 right-4 px-3 py-1.5 rounded-sm bg-gold text-dark font-bold text-xs flex items-center space-x-1.5 shadow-lg">
+                        <i class="fa-solid fa-expand"></i>
+                        <span data-i18n="openFullscreenLabel">Pantalla completa</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-gold text-xs sm:text-sm uppercase tracking-widest font-semibold" data-i18n="p4Cat">Electricidad y cuadros</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-1" data-i18n="p4Title">Montaje de cuadros eléctricos e ingeniería de redes</h3>
                     </div>
                 </div>
 
-                <!-- Photo 5 -->
-                <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
-                    <!-- [PHOTO_PORTFOLIO_5]: Заміни на своє фото (наприклад: src="work5.jpg") -->
+                <!-- Project 5 (4 photos) -->
+                <div onclick="openFullscreenGallery(4)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFullscreenGallery(4)" class="group cursor-pointer relative overflow-hidden rounded-sm bg-card border border-gold/25 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=85" 
                          alt="Placas solares y energía autónoma" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
-                    <div class="absolute bottom-0 left-0 p-6">
-                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p5Cat">Solar y autonomía</span>
-                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p5Title">Instalaciones fotovoltaicas y energía de respaldo</h3>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/45 to-transparent opacity-95"></div>
+                    <div class="absolute top-4 left-4 px-3 py-1 rounded-sm bg-dark/85 border border-gold/40 text-gold text-xs font-bold flex items-center space-x-1.5">
+                        <i class="fa-solid fa-images"></i>
+                        <span>4 <span data-i18n="photosCountLabel">fotos</span></span>
+                    </div>
+                    <div class="absolute top-4 right-4 px-3 py-1.5 rounded-sm bg-gold text-dark font-bold text-xs flex items-center space-x-1.5 shadow-lg">
+                        <i class="fa-solid fa-expand"></i>
+                        <span data-i18n="openFullscreenLabel">Pantalla completa</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-gold text-xs sm:text-sm uppercase tracking-widest font-semibold" data-i18n="p5Cat">Solar y autonomía</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-1" data-i18n="p5Title">Instalaciones fotovoltaicas (SES) y respaldo autónomo</h3>
                     </div>
                 </div>
 
-                <!-- Photo 6 -->
-                <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
-                    <!-- [PHOTO_PORTFOLIO_6]: Заміни на своє фото (наприклад: src="work6.jpg") -->
+                <!-- Project 6 (4 photos) -->
+                <div onclick="openFullscreenGallery(5)" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' ')openFullscreenGallery(5)" class="group cursor-pointer relative overflow-hidden rounded-sm bg-card border border-gold/25 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=85" 
                          alt="Fontanería y baños llave en mano" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
-                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
-                    <div class="absolute bottom-0 left-0 p-6">
-                        <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p6Cat">Fontanería y baños</span>
-                        <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p6Title">Fontanería técnica y acabados en gres porcelánico</h3>
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/45 to-transparent opacity-95"></div>
+                    <div class="absolute top-4 left-4 px-3 py-1 rounded-sm bg-dark/85 border border-gold/40 text-gold text-xs font-bold flex items-center space-x-1.5">
+                        <i class="fa-solid fa-images"></i>
+                        <span>4 <span data-i18n="photosCountLabel">fotos</span></span>
+                    </div>
+                    <div class="absolute top-4 right-4 px-3 py-1.5 rounded-sm bg-gold text-dark font-bold text-xs flex items-center space-x-1.5 shadow-lg">
+                        <i class="fa-solid fa-expand"></i>
+                        <span data-i18n="openFullscreenLabel">Pantalla completa</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-6">
+                        <span class="text-gold text-xs sm:text-sm uppercase tracking-widest font-semibold" data-i18n="p6Cat">Fontanería y baños</span>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-white mt-1" data-i18n="p6Title">Fontanería técnica y baños de lujo en porcelánico</h3>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- WORK GEOGRAPHY BANNER (SPAIN & EUROPE) -->
+    <!-- FULLSCREEN PHOTO VIEWER MODAL (4 PHOTOS PER WORK TYPE + RETURN TO SITE BUTTON) -->
+    <div id="fullscreenGallery" class="fullscreen-gallery" role="dialog" aria-modal="true" aria-labelledby="fsGalleryTitle">
+        <!-- Top Bar with Return to Site Button -->
+        <div class="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-gold/25">
+            <div>
+                <span id="fsGalleryCat" class="text-gold text-xs sm:text-sm uppercase tracking-widest font-bold block"></span>
+                <h3 id="fsGalleryTitle" class="font-serif text-xl sm:text-3xl font-bold text-white mt-0.5"></h3>
+            </div>
+            <button type="button" onclick="closeFullscreenGallery()" class="btn-luxury-gold text-dark font-bold text-sm sm:text-base px-5 py-3 rounded-sm uppercase tracking-wider flex items-center space-x-2.5 shadow-xl cursor-pointer">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span data-i18n="returnToSiteBtn">Volver al sitio</span>
+            </button>
+        </div>
+
+        <!-- Main Photo Stage -->
+        <div class="max-w-6xl w-full mx-auto my-auto py-5 flex flex-col items-center">
+            <div class="relative w-full max-h-[62vh] flex items-center justify-center rounded-sm overflow-hidden border border-gold/35 bg-card shadow-2xl">
+                <img id="fsMainImg" src="" alt="" class="max-h-[62vh] w-full object-contain bg-[#06080B]">
+                <button type="button" onclick="stepFullscreenPhoto(-1)" aria-label="Anterior" class="absolute left-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-dark/80 hover:bg-gold text-gold hover:text-dark border border-gold/50 flex items-center justify-center text-xl transition cursor-pointer">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button type="button" onclick="stepFullscreenPhoto(1)" aria-label="Siguiente" class="absolute right-3 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-dark/80 hover:bg-gold text-gold hover:text-dark border border-gold/50 flex items-center justify-center text-xl transition cursor-pointer">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="mt-3 flex items-center justify-between w-full text-sm sm:text-base text-gray-200 px-1">
+                <span id="fsPhotoCaption" class="font-medium text-gray-200"></span>
+                <span id="fsPhotoCounter" class="text-gold font-bold"></span>
+            </div>
+
+            <!-- 4 Thumbnails Bar -->
+            <div id="fsThumbnails" class="grid grid-cols-4 gap-3 sm:gap-4 w-full max-w-3xl mt-4"></div>
+        </div>
+
+        <!-- Bottom Return Bar -->
+        <div class="max-w-7xl w-full mx-auto pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span class="text-xs sm:text-sm text-gray-400" data-i18n="fsHint">Use las flechas o pulse sobre las 4 miniaturas para ver cada etapa del trabajo.</span>
+            <button type="button" onclick="closeFullscreenGallery()" class="btn-luxury-outline text-white hover:text-gold font-bold text-sm px-6 py-3 rounded-sm uppercase tracking-wider flex items-center space-x-2 cursor-pointer">
+                <i class="fa-solid fa-house text-gold"></i>
+                <span data-i18n="returnToSiteBtn">Volver al sitio</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- WORK GEOGRAPHY BANNER<!-- WORK GEOGRAPHY BANNER (SPAIN & EUROPE) -->
     <section class="py-14 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="luxury-card p-8 sm:p-10 rounded-sm bg-gradient-to-r from-[#131924] via-[#182030] to-[#111620] border border-gold/40">
@@ -730,7 +833,7 @@
                         <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3" data-i18n="geoTitle">
                             Trabajamos en toda España — y viajamos a cualquier país de Europa
                         </h3>
-                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed" data-i18n="geoDesc">
+                        <p class="text-gray-200 text-base sm:text-lg leading-relaxed" data-i18n="geoDesc">
                             Nuestra base principal está en Barcelona y operamos en toda España (Cataluña, Madrid, Valencia, Alicante, Málaga, Marbella e islas). Para proyectos integrales de alto presupuesto y condiciones dignas, nuestro equipo de especialistas se desplaza a cualquier país de Europa (Francia, Portugal, Alemania, Suiza, Andorra, Italia y más).
                         </p>
                     </div>
@@ -770,7 +873,7 @@
                     <span class="diamond"></span>
                     <span class="line"></span>
                 </div>
-                <p class="text-gray-400 text-sm sm:text-base mt-3" data-i18n="revSub">
+                <p class="text-gray-300 text-base sm:text-lg leading-relaxed mt-3" data-i18n="revSub">
                     La confianza de propietarios particulares e inversores en España y Europa es nuestra mejor carta de presentación.
                 </p>
             </div>
@@ -785,7 +888,7 @@
                             </div>
                             <span class="text-xs text-gray-500">Barcelona • 120 m²</span>
                         </div>
-                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6" data-i18n="rev1Text">
+                        <p class="text-gray-200 text-base leading-relaxed italic mb-6" data-i18n="rev1Text">
                             «Contratamos a NOVAFORMA BCN para la reforma integral de nuestro piso en el Eixample: solera nueva, pladur con iluminación oculta, cuadro eléctrico completo y muebles de cocina a medida. Valentín y Kateryna cumplieron cada plazo con una limpieza y precisión impecables.»
                         </p>
                     </div>
@@ -809,7 +912,7 @@
                             </div>
                             <span class="text-xs text-gray-500">Sitges • Villa</span>
                         </div>
-                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6" data-i18n="rev2Text">
+                        <p class="text-gray-200 text-base leading-relaxed italic mb-6" data-i18n="rev2Text">
                             «Nos instalaron placas solares con baterías de litio y conmutación automática, además de aire acondicionado por conductos y toda la fontanería nueva. Ahora la casa es 100% autónoma y el acabado del cuadro eléctrico parece una obra de ingeniería.»
                         </p>
                     </div>
@@ -833,7 +936,7 @@
                             </div>
                             <span class="text-xs text-gray-500">Perpignan / Costa Brava</span>
                         </div>
-                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6" data-i18n="rev3Text">
+                        <p class="text-gray-200 text-base leading-relaxed italic mb-6" data-i18n="rev3Text">
                             «Acordamos condiciones dignas y el equipo viajó desde España para realizar nuestra reforma completa con vestidores y mobiliario a medida. Comunicación diaria con fotos y vídeos, cero sorpresas en el presupuesto y calidad superior.»
                         </p>
                     </div>
@@ -938,7 +1041,7 @@
                     <div>
                         <span class="text-gold text-xs font-bold uppercase tracking-[0.25em]" data-i18n="bookTag">Reserva Online y SMS</span>
                         <h2 class="font-serif text-3xl font-bold text-white mt-2 mb-4" data-i18n="bookTitle">Reservar reforma por fechas</h2>
-                        <p class="text-gray-400 text-sm leading-relaxed mb-8" data-i18n="bookDesc">
+                        <p class="text-gray-300 text-base leading-relaxed mb-8" data-i18n="bookDesc">
                             Seleccione los servicios necesarios, indique las fechas de inicio y finalización estimada, y envíe su reserva al instante por SMS o WhatsApp a Kateryna o Valentín.
                         </p>
 
@@ -1079,6 +1182,36 @@
                     </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+
+    <!-- SPAIN REGIONAL LIVE WEATHER SECTION -->
+    <section id="spain-weather" class="py-20 lg:py-24 bg-[#0B0E14] border-t border-gold/20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="max-w-3xl">
+                    <span class="text-gold text-xs sm:text-sm font-bold uppercase tracking-[0.28em]" data-i18n="weatherTag">Clima en Tiempo Real</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3" data-i18n="weatherTitle">Tiempo en España por Regiones</h2>
+                    <div class="gold-divider !mx-0 !justify-start">
+                        <span class="line"></span>
+                        <span class="diamond"></span>
+                        <span class="line"></span>
+                    </div>
+                    <p class="text-gray-300 text-base sm:text-lg mt-2" data-i18n="weatherSub">
+                        Datos meteorológicos actualizados automáticamente para las principales regiones donde trabajamos.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <span id="weatherLastUpdate" class="text-xs sm:text-sm text-gray-300 bg-card border border-gold/25 px-3.5 py-2 rounded-sm"></span>
+                    <button type="button" onclick="fetchSpainWeather()" class="btn-luxury-outline text-gold hover:text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-4 py-2.5 rounded-sm flex items-center space-x-2 cursor-pointer">
+                        <i id="weatherRefreshIcon" class="fa-solid fa-rotate"></i>
+                        <span data-i18n="weatherRefresh">Actualizar</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="spainWeatherGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
         </div>
     </section>
 
@@ -1958,6 +2091,355 @@ ${dict.smsDetails}: ${comment}`;
                 window.location.href = smsHref;
             }
         });
+
+        // Add localized strings across all languages
+        const extraTranslations = {
+            es: {
+                photosCountLabel: "fotos",
+                openFullscreenLabel: "Pantalla completa",
+                returnToSiteBtn: "Volver al sitio",
+                fsHint: "Use las flechas o pulse sobre las 4 miniaturas para ver cada foto del trabajo.",
+                weatherTag: "Clima en Tiempo Real",
+                weatherTitle: "Tiempo en España por Regiones",
+                weatherSub: "Datos meteorológicos actualizados automáticamente en las regiones de España.",
+                weatherRefresh: "Actualizar",
+                weatherUpdated: "Actualizado",
+                windLabel: "Viento",
+                humLabel: "Humedad",
+                photoWord: "Foto"
+            },
+            en: {
+                photosCountLabel: "photos",
+                openFullscreenLabel: "Fullscreen",
+                returnToSiteBtn: "Return to Site",
+                fsHint: "Use arrows or click any of the 4 thumbnails to view all photos for this work type.",
+                weatherTag: "Live Weather",
+                weatherTitle: "Weather in Spain by Region",
+                weatherSub: "Automatically updating weather conditions across Spanish regions.",
+                weatherRefresh: "Refresh",
+                weatherUpdated: "Updated",
+                windLabel: "Wind",
+                humLabel: "Humidity",
+                photoWord: "Photo"
+            },
+            fr: {
+                photosCountLabel: "photos",
+                openFullscreenLabel: "Plein écran",
+                returnToSiteBtn: "Retour au site",
+                fsHint: "Utilisez les flèches ou cliquez sur l'une des 4 miniatures pour voir chaque photo.",
+                weatherTag: "Météo en Direct",
+                weatherTitle: "Météo en Espagne par Région",
+                weatherSub: "Conditions météo mises à jour automatiquement dans les régions d'Espagne.",
+                weatherRefresh: "Actualiser",
+                weatherUpdated: "Mis à jour",
+                windLabel: "Vent",
+                humLabel: "Humidité",
+                photoWord: "Photo"
+            },
+            uk: {
+                photosCountLabel: "фото",
+                openFullscreenLabel: "Повний екран",
+                returnToSiteBtn: "Повернутись до перегляду сайту",
+                fsHint: "Натискайте на будь-яке з 4 фото або стрілки для перегляду всіх прикладів цього виду робіт.",
+                weatherTag: "Актуальна погода",
+                weatherTitle: "Погода в Іспанії по регіонах",
+                weatherSub: "Дані погоди оновлюються автоматично для регіонів Іспанії.",
+                weatherRefresh: "Оновити",
+                weatherUpdated: "Оновлено",
+                windLabel: "Вітер",
+                humLabel: "Вологість",
+                photoWord: "Фото"
+            },
+            pt: {
+                photosCountLabel: "fotos",
+                openFullscreenLabel: "Ecrã inteiro",
+                returnToSiteBtn: "Voltar ao site",
+                fsHint: "Use as setas ou clique numa das 4 miniaturas para ver cada foto deste tipo de trabalho.",
+                weatherTag: "Meteorologia em Tempo Real",
+                weatherTitle: "Tempo em Espanha por Região",
+                weatherSub: "Condições meteorológicas atualizadas automaticamente nas regiões de Espanha.",
+                weatherRefresh: "Atualizar",
+                weatherUpdated: "Atualizado",
+                windLabel: "Vento",
+                humLabel: "Humidade",
+                photoWord: "Foto"
+            },
+            ru: {
+                photosCountLabel: "фото",
+                openFullscreenLabel: "Полный экран",
+                returnToSiteBtn: "Вернуться к просмотру сайта",
+                fsHint: "Нажимайте на любую из 4 миниатюр или стрелки для просмотра всех фото по виду работ.",
+                weatherTag: "Погода онлайн",
+                weatherTitle: "Погода в Испании по регионам",
+                weatherSub: "Данные о погоде автоматически обновляются по регионам Испании.",
+                weatherRefresh: "Обновить",
+                weatherUpdated: "Обновлено",
+                windLabel: "Ветер",
+                humLabel: "Влажность",
+                photoWord: "Фото"
+            }
+        };
+
+        Object.keys(extraTranslations).forEach(lang => {
+            if (translations[lang]) {
+                Object.assign(translations[lang], extraTranslations[lang]);
+            }
+        });
+
+        // 6 work categories x 4 unique photos = 24 unique photos
+        const projectGalleries = [
+            {
+                catKey: "p1Cat",
+                titleKey: "p1Title",
+                photos: [
+                    { src: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1400&q=85", cap: "Cocina moderna a medida • 01" },
+                    { src: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1400&q=85", cap: "Acabados y encimeras • 02" },
+                    { src: "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1400&q=85", cap: "Armarios y espacios integrados • 03" },
+                    { src: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85", cap: "Entrega llave en mano • 04" }
+                ]
+            },
+            {
+                catKey: "p2Cat",
+                titleKey: "p2Title",
+                photos: [
+                    { src: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=85", cap: "Falso techo y luz LED • 01" },
+                    { src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85", cap: "Foseados y diseño interior • 02" },
+                    { src: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85", cap: "Climatización por conductos • 03" },
+                    { src: "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1400&q=85", cap: "Iluminación ambiental • 04" }
+                ]
+            },
+            {
+                catKey: "p3Cat",
+                titleKey: "p3Title",
+                photos: [
+                    { src: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1400&q=85", cap: "Pavimento nivelado • 01" },
+                    { src: "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=1400&q=85", cap: "Base para tarima y parquet • 02" },
+                    { src: "https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?auto=format&fit=crop&w=1400&q=85", cap: "Superficie continua • 03" },
+                    { src: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1400&q=85", cap: "Acabado de suelo • 04" }
+                ]
+            },
+            {
+                catKey: "p4Cat",
+                titleKey: "p4Title",
+                photos: [
+                    { src: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=85", cap: "Cuadro técnico e instalación • 01" },
+                    { src: "https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=1400&q=85", cap: "Protección y cableado • 02" },
+                    { src: "https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?auto=format&fit=crop&w=1400&q=85", cap: "Distribución eléctrica • 03" },
+                    { src: "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1400&q=85", cap: "Pruebas e ingeniería • 04" }
+                ]
+            },
+            {
+                catKey: "p5Cat",
+                titleKey: "p5Title",
+                photos: [
+                    { src: "https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1400&q=85", cap: "Placas solares fotovoltaicas • 01" },
+                    { src: "https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1400&q=85", cap: "Captación solar • 02" },
+                    { src: "https://images.unsplash.com/photo-1497440001374-f26997328c1b?auto=format&fit=crop&w=1400&q=85", cap: "Energía limpia autónoma • 03" },
+                    { src: "https://images.unsplash.com/photo-1559302504-64aae6ca6b6d?auto=format&fit=crop&w=1400&q=85", cap: "Sistema solar en cubierta • 04" }
+                ]
+            },
+            {
+                catKey: "p6Cat",
+                titleKey: "p6Title",
+                photos: [
+                    { src: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1400&q=85", cap: "Baño en porcelánico • 01" },
+                    { src: "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1400&q=85", cap: "Grifería y saneamiento • 02" },
+                    { src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1400&q=85", cap: "Zona de ducha y diseño • 03" },
+                    { src: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=85", cap: "Acabados sanitarios • 04" }
+                ]
+            }
+        ];
+
+        let activeGalleryIdx = 0;
+        let activePhotoIdx = 0;
+
+        function renderFullscreenGallery() {
+            const lang = langSelect.value || 'es';
+            const dict = translations[lang] || translations.es;
+            const gallery = projectGalleries[activeGalleryIdx];
+            if (!gallery) return;
+
+            const photo = gallery.photos[activePhotoIdx] || gallery.photos[0];
+            document.getElementById('fsGalleryCat').textContent = dict[gallery.catKey] || '';
+            document.getElementById('fsGalleryTitle').textContent = dict[gallery.titleKey] || '';
+
+            const mainImg = document.getElementById('fsMainImg');
+            mainImg.src = photo.src;
+            mainImg.alt = `${dict[gallery.titleKey]} — ${dict.photoWord} ${activePhotoIdx + 1}`;
+
+            document.getElementById('fsPhotoCaption').textContent = photo.cap;
+            document.getElementById('fsPhotoCounter').textContent = `${dict.photoWord} ${activePhotoIdx + 1} / ${gallery.photos.length}`;
+
+            const thumbsContainer = document.getElementById('fsThumbnails');
+            thumbsContainer.innerHTML = '';
+            gallery.photos.forEach((p, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => { activePhotoIdx = idx; renderFullscreenGallery(); };
+                const isSelected = idx === activePhotoIdx;
+                btn.className = `relative aspect-[4/3] rounded-sm overflow-hidden border-2 transition cursor-pointer ${isSelected ? 'border-gold scale-[1.03] shadow-lg' : 'border-white/15 opacity-65 hover:opacity-100'}`;
+                btn.innerHTML = `<img src="${p.src}" alt="${dict.photoWord} ${idx + 1}" class="w-full h-full object-cover">`;
+                thumbsContainer.appendChild(btn);
+            });
+        }
+
+        function openFullscreenGallery(galleryIdx) {
+            activeGalleryIdx = galleryIdx;
+            activePhotoIdx = 0;
+            renderFullscreenGallery();
+            const modal = document.getElementById('fullscreenGallery');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            if (modal.requestFullscreen) {
+                modal.requestFullscreen().catch(() => {});
+            }
+        }
+
+        function closeFullscreenGallery() {
+            const modal = document.getElementById('fullscreenGallery');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            if (document.fullscreenElement && document.exitFullscreen) {
+                document.exitFullscreen().catch(() => {});
+            }
+        }
+
+        function stepFullscreenPhoto(delta) {
+            const gallery = projectGalleries[activeGalleryIdx];
+            if (!gallery) return;
+            activePhotoIdx = (activePhotoIdx + delta + gallery.photos.length) % gallery.photos.length;
+            renderFullscreenGallery();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('fullscreenGallery');
+            if (!modal || !modal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeFullscreenGallery();
+            if (e.key === 'ArrowRight') stepFullscreenPhoto(1);
+            if (e.key === 'ArrowLeft') stepFullscreenPhoto(-1);
+        });
+
+        // Re-render gallery labels when language changes
+        const prevSetLanguage = setLanguage;
+        setLanguage = function(lang) {
+            prevSetLanguage(lang);
+            const modal = document.getElementById('fullscreenGallery');
+            if (modal && modal.classList.contains('active')) {
+                renderFullscreenGallery();
+            }
+            renderSpainWeatherCards();
+        };
+
+        // Live updating Regional Weather for Spain (Open-Meteo API)
+        const spainRegions = [
+            { id: "cat", city: "Barcelona", lat: 41.3874, lon: 2.1686, names: { es: "Cataluña", en: "Catalonia", fr: "Catalogne", uk: "Каталонія", pt: "Catalunha", ru: "Каталония" } },
+            { id: "mad", city: "Madrid", lat: 40.4168, lon: -3.7038, names: { es: "Comunidad de Madrid", en: "Madrid", fr: "Communauté de Madrid", uk: "Мадрид", pt: "Comunidade de Madrid", ru: "Мадрид" } },
+            { id: "val", city: "Valencia", lat: 39.4699, lon: -0.3763, names: { es: "Comunitat Valenciana", en: "Valencia", fr: "Communauté valencienne", uk: "Валенсія", pt: "Comunidade Valenciana", ru: "Валенсия" } },
+            { id: "and", city: "Málaga / Sevilla", lat: 36.7213, lon: -4.4214, names: { es: "Andalucía", en: "Andalusia", fr: "Andalousie", uk: "Андалусія", pt: "Andaluzia", ru: "Андалусия" } },
+            { id: "bal", city: "Palma de Mallorca", lat: 39.5696, lon: 2.6502, names: { es: "Illes Balears", en: "Balearic Islands", fr: "Îles Baléares", uk: "Балеарські острови", pt: "Ilhas Baleares", ru: "Балеарские острова" } },
+            { id: "can", city: "Tenerife", lat: 28.4636, lon: -16.2518, names: { es: "Canarias", en: "Canary Islands", fr: "Îles Canaries", uk: "Канарські острови", pt: "Ilhas Canárias", ru: "Канарские острова" } },
+            { id: "gal", city: "A Coruña", lat: 43.3623, lon: -8.4115, names: { es: "Galicia", en: "Galicia", fr: "Galice", uk: "Галісія", pt: "Galiza", ru: "Галисия" } },
+            { id: "pvs", city: "Bilbao", lat: 43.2630, lon: -2.9350, names: { es: "País Vasco", en: "Basque Country", fr: "Pays basque", uk: "Країна Басків", pt: "País Basco", ru: "Страна Басков" } }
+        ];
+
+        let latestWeatherData = {};
+
+        function getWeatherIconAndText(code, lang) {
+            const map = {
+                0: { icon: "fa-sun text-amber-300", label: { es: "Despejado", en: "Clear sky", fr: "Ciel dégagé", uk: "Ясно", pt: "Céu limpo", ru: "Ясно" } },
+                1: { icon: "fa-cloud-sun text-amber-200", label: { es: "Poco nuboso", en: "Mainly clear", fr: "Peu nuageux", uk: "Малохмарно", pt: "Pouco nublado", ru: "Малооблачно" } },
+                2: { icon: "fa-cloud-sun text-gold", label: { es: "Intervalos nubosos", en: "Partly cloudy", fr: "Partiellement nuageux", uk: "Мінлива хмарність", pt: "Parcialmente nublado", ru: "Переменная облачность" } },
+                3: { icon: "fa-cloud text-gray-300", label: { es: "Nublado", en: "Overcast", fr: "Couvert", uk: "Хмарно", pt: "Nublado", ru: "Пасмурно" } },
+                45: { icon: "fa-smog text-gray-400", label: { es: "Niebla", en: "Fog", fr: "Brouillard", uk: "Туман", pt: "Nevoeiro", ru: "Туман" } },
+                61: { icon: "fa-cloud-rain text-sky-300", label: { es: "Lluvia débil", en: "Light rain", fr: "Pluie faible", uk: "Невеликий дощ", pt: "Chuva fraca", ru: "Небольшой дождь" } },
+                63: { icon: "fa-cloud-showers-heavy text-sky-400", label: { es: "Lluvia", en: "Rain", fr: "Pluie", uk: "Дощ", pt: "Chuva", ru: "Дождь" } },
+                80: { icon: "fa-cloud-rain text-sky-300", label: { es: "Chubascos", en: "Showers", fr: "Averses", uk: "Зливи", pt: "Aguaceiros", ru: "Ливни" } },
+                95: { icon: "fa-bolt text-yellow-300", label: { es: "Tormenta", en: "Thunderstorm", fr: "Orage", uk: "Гроза", pt: "Trovoada", ru: "Гроза" } }
+            };
+            const item = map[code] || map[2];
+            return { icon: item.icon, text: item.label[lang] || item.label.es };
+        }
+
+        function renderSpainWeatherCards() {
+            const grid = document.getElementById('spainWeatherGrid');
+            if (!grid) return;
+            const lang = langSelect.value || 'es';
+            const dict = translations[lang] || translations.es;
+
+            grid.innerHTML = spainRegions.map(reg => {
+                const d = latestWeatherData[reg.id];
+                const regionName = reg.names[lang] || reg.names.es;
+                const temp = d && typeof d.temp === 'number' ? `${Math.round(d.temp)}°C` : '—°C';
+                const wind = d && typeof d.wind === 'number' ? `${Math.round(d.wind)} km/h` : '— km/h';
+                const hum = d && typeof d.humidity === 'number' ? `${Math.round(d.humidity)}%` : '—%';
+                const cond = getWeatherIconAndText(d ? d.code : 1, lang);
+
+                return `
+                    <div class="luxury-card p-6 rounded-sm flex flex-col justify-between">
+                        <div class="flex items-start justify-between gap-2 mb-4">
+                            <div>
+                                <div class="text-gold font-bold text-base sm:text-lg">${regionName}</div>
+                                <div class="text-xs sm:text-sm text-gray-400">${reg.city}</div>
+                            </div>
+                            <div class="w-11 h-11 rounded-full bg-dark/80 border border-gold/30 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid ${cond.icon}"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-baseline justify-between mb-4">
+                            <span class="font-serif text-3xl font-bold text-white">${temp}</span>
+                            <span class="text-sm text-gray-200 font-medium">${cond.text}</span>
+                        </div>
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs sm:text-sm text-gray-300">
+                            <span><i class="fa-solid fa-wind text-gold mr-1.5"></i>${dict.windLabel}: <strong>${wind}</strong></span>
+                            <span><i class="fa-solid fa-droplet text-gold mr-1.5"></i>${dict.humLabel}: <strong>${hum}</strong></span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function fetchSpainWeather() {
+            const icon = document.getElementById('weatherRefreshIcon');
+            if (icon) icon.classList.add('fa-spin');
+            const lang = langSelect.value || 'es';
+            const dict = translations[lang] || translations.es;
+
+            try {
+                const lats = spainRegions.map(r => r.lat).join(',');
+                const lons = spainRegions.map(r => r.lon).join(',');
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lats}&longitude=${lons}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=Europe%2FMadrid`;
+                const res = await fetch(url);
+                const data = await res.json();
+                const list = Array.isArray(data) ? data : [data];
+
+                list.forEach((entry, idx) => {
+                    const reg = spainRegions[idx];
+                    if (reg && entry && entry.current) {
+                        latestWeatherData[reg.id] = {
+                            temp: entry.current.temperature_2m,
+                            humidity: entry.current.relative_humidity_2m,
+                            code: entry.current.weather_code,
+                            wind: entry.current.wind_speed_10m
+                        };
+                    }
+                });
+
+                const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const stampEl = document.getElementById('weatherLastUpdate');
+                if (stampEl) stampEl.textContent = `${dict.weatherUpdated}: ${nowStr}`;
+            } catch (err) {
+                console.warn('Weather update notice:', err);
+            } finally {
+                renderSpainWeatherCards();
+                if (icon) icon.classList.remove('fa-spin');
+            }
+        }
+
+        renderSpainWeatherCards();
+        fetchSpainWeather();
+        // Auto-refresh every 10 minutes
+        setInterval(fetchSpainWeather, 10 * 60 * 1000);
+
     </script>
 </body>
 </html>
