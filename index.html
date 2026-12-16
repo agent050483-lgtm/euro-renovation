@@ -59,31 +59,82 @@
             to { background-position: 200% center; }
         }
 
-        /* Animated Logo Styles */
+        /* Animated Logo Styles (Continuous Living Blueprint & Gold Shimmer) */
         .logo-wrapper {
             transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .logo-wrapper:hover {
-            transform: scale(1.04);
+            transform: scale(1.05);
         }
-        .logo-svg path, .logo-svg line, .logo-svg polyline {
-            stroke-dasharray: 420;
-            stroke-dashoffset: 0;
-            animation: drawLogo 2.2s ease-out forwards;
+        .logo-svg {
+            animation: floatLogo 4.5s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
+        }
+        .logo-svg .logo-line-1 {
+            stroke-dasharray: 220;
+            animation: drawCycle1 6s ease-in-out infinite;
+        }
+        .logo-svg .logo-line-2 {
+            stroke-dasharray: 260;
+            animation: drawCycle2 6s ease-in-out infinite;
+        }
+        .logo-svg .logo-line-3 {
+            stroke-dasharray: 320;
+            animation: drawCycle3 6s ease-in-out infinite;
+        }
+        .logo-svg .logo-spark {
+            animation: sparkPulse 3s ease-in-out infinite;
         }
         .logo-wrapper:hover .logo-svg {
-            filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.75));
+            filter: drop-shadow(0 0 16px rgba(246, 226, 122, 0.9));
         }
         .logo-glow-ring {
-            animation: pulseLogoGlow 3.5s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            animation: pulseLogoGlow 3.2s ease-in-out infinite;
         }
-        @keyframes drawLogo {
-            0% { stroke-dashoffset: 420; opacity: 0.3; }
-            100% { stroke-dashoffset: 0; opacity: 1; }
+        .logo-glow-ring::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -130%;
+            width: 70%;
+            height: 200%;
+            background: linear-gradient(115deg, transparent, rgba(255, 243, 176, 0.45), transparent);
+            transform: rotate(25deg);
+            animation: logoSweep 4.2s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes floatLogo {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-2.5px) scale(1.03); }
+        }
+        @keyframes drawCycle1 {
+            0% { stroke-dashoffset: 220; opacity: 0.4; }
+            25%, 85% { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0.9; }
+        }
+        @keyframes drawCycle2 {
+            0%, 8% { stroke-dashoffset: 260; opacity: 0.4; }
+            35%, 88% { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0.9; }
+        }
+        @keyframes drawCycle3 {
+            0%, 15% { stroke-dashoffset: 320; opacity: 0.4; }
+            45%, 92% { stroke-dashoffset: 0; opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0.9; }
+        }
+        @keyframes sparkPulse {
+            0%, 100% { opacity: 0.25; r: 2; }
+            50% { opacity: 1; r: 3.6; }
+        }
+        @keyframes logoSweep {
+            0%, 20% { left: -130%; }
+            55%, 100% { left: 160%; }
         }
         @keyframes pulseLogoGlow {
-            0%, 100% { box-shadow: 0 0 12px rgba(212, 175, 55, 0.15), inset 0 0 8px rgba(212, 175, 55, 0.1); }
-            50% { box-shadow: 0 0 24px rgba(212, 175, 55, 0.45), inset 0 0 14px rgba(212, 175, 55, 0.25); }
+            0%, 100% { box-shadow: 0 0 14px rgba(212, 175, 55, 0.2), inset 0 0 8px rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.5); }
+            50% { box-shadow: 0 0 28px rgba(212, 175, 55, 0.55), inset 0 0 16px rgba(212, 175, 55, 0.3); border-color: rgba(246, 226, 122, 0.9); }
         }
 
         /* Animated Shimmer & Ripple Buttons */
@@ -245,11 +296,12 @@
                                     <stop offset="100%" stop-color="#99731A"/>
                                 </linearGradient>
                             </defs>
-                            <line x1="14" y1="96" x2="106" y2="96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linecap="square"/>
-                            <polyline points="20,96 20,66 36,55" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
-                            <polyline points="36,96 36,38 60,16 84,38 84,96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
-                            <line x1="60" y1="18" x2="60" y2="96" stroke="url(#goldLogoGrad)" stroke-width="6.5"/>
-                            <polyline points="72,96 72,53 100,71 100,96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
+                            <line class="logo-line-1" x1="14" y1="96" x2="106" y2="96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linecap="square"/>
+                            <polyline class="logo-line-2" points="20,96 20,66 36,55" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
+                            <polyline class="logo-line-3" points="36,96 36,38 60,16 84,38 84,96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
+                            <line class="logo-line-2" x1="60" y1="18" x2="60" y2="96" stroke="url(#goldLogoGrad)" stroke-width="6.5"/>
+                            <polyline class="logo-line-3" points="72,96 72,53 100,71 100,96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
+                            <circle class="logo-spark" cx="60" cy="16" r="3" fill="#FFF3B0"/>
                         </svg>
                     </div>
                     <div>
@@ -263,9 +315,10 @@
                 </a>
 
                 <!-- Desktop Menu -->
-                <nav class="hidden xl:flex items-center space-x-7 text-sm font-medium text-gray-300">
+                <nav class="hidden xl:flex items-center space-x-6 text-sm font-medium text-gray-300">
                     <a href="#services" class="hover:text-gold transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gold hover:after:w-full after:transition-all" data-i18n="navServices">Servicios</a>
                     <a href="#portfolio" class="hover:text-gold transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gold hover:after:w-full after:transition-all" data-i18n="navPortfolio">Proyectos</a>
+                    <a href="#reviews" class="hover:text-gold transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gold hover:after:w-full after:transition-all" data-i18n="navReviews">Opiniones</a>
                     <a href="#masters" class="hover:text-gold transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gold hover:after:w-full after:transition-all" data-i18n="navContacts">Dirección</a>
                     <a href="#booking" class="hover:text-gold transition relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] after:bg-gold hover:after:w-full after:transition-all" data-i18n="navBooking">Reservas</a>
                 </nav>
@@ -276,10 +329,10 @@
                         <i class="fa-solid fa-globe text-gold text-base sm:text-lg"></i>
                         <select id="langSelect" aria-label="Idioma" class="bg-transparent text-white text-sm sm:text-base font-bold focus:outline-none cursor-pointer pr-1">
                             <option value="es" selected class="bg-dark text-white">🇪🇸 ES</option>
-                            <option value="pt" class="bg-dark text-white">🇵🇹 PT</option>
                             <option value="en" class="bg-dark text-white">🇬🇧 EN</option>
                             <option value="fr" class="bg-dark text-white">🇫🇷 FR</option>
                             <option value="uk" class="bg-dark text-white">🇺🇦 UA</option>
+                            <option value="pt" class="bg-dark text-white">🇵🇹 PT</option>
                             <option value="ru" class="bg-dark text-white">🇷🇺 RU</option>
                         </select>
                     </div>
@@ -297,7 +350,7 @@
     <section class="relative min-h-screen flex items-center pt-24 overflow-hidden">
         <!-- [PHOTO_HERO]: Заміни посилання src на свою головну фотографію ремонту (наприклад: src="hero.jpg") -->
         <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80" 
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1920&q=85" 
                  alt="NOVAFORMA BCN — Reforma integral de lujo" 
                  class="w-full h-full object-cover object-center opacity-35 scale-105">
             <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/92 to-dark/50"></div>
@@ -310,9 +363,15 @@
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-20 w-full">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-8">
-                    <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 backdrop-blur-md mb-6 shadow-lg">
-                        <span class="w-2.5 h-2.5 rounded-full bg-gold animate-ping"></span>
-                        <span class="text-xs font-bold tracking-[0.22em] uppercase text-goldLight" data-i18n="heroBadge">NOVAFORMA BCN • Construcción e Ingeniería de Élite</span>
+                    <div class="flex flex-wrap items-center gap-2.5 mb-6">
+                        <div class="inline-flex items-center space-x-2.5 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 backdrop-blur-md shadow-lg">
+                            <span class="w-2.5 h-2.5 rounded-full bg-gold animate-ping"></span>
+                            <span class="text-xs font-bold tracking-[0.18em] uppercase text-goldLight" data-i18n="heroBadge">NOVAFORMA BCN • España y Europa</span>
+                        </div>
+                        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-card/80 backdrop-blur-md text-xs text-gray-200">
+                            <i class="fa-solid fa-earth-europe text-gold"></i>
+                            <span data-i18n="heroGeoTag">Toda España • Proyectos VIP en Europa</span>
+                        </div>
                     </div>
 
                     <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
@@ -371,11 +430,12 @@
                     <div class="luxury-card p-8 rounded-sm text-center max-w-xs w-full backdrop-blur-md">
                         <div class="w-36 h-36 mx-auto mb-5 rounded-full bg-gradient-to-b from-[#131E30] to-[#090C12] border border-gold/50 flex items-center justify-center p-5 logo-glow-ring">
                             <svg class="logo-svg w-full h-full" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <line x1="14" y1="96" x2="106" y2="96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linecap="square"/>
-                                <polyline points="20,96 20,66 36,55" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
-                                <polyline points="36,96 36,38 60,16 84,38 84,96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
-                                <line x1="60" y1="18" x2="60" y2="96" stroke="url(#goldLogoGrad)" stroke-width="6.5"/>
-                                <polyline points="72,96 72,53 100,71 100,96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
+                                <line class="logo-line-1" x1="14" y1="96" x2="106" y2="96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linecap="square"/>
+                                <polyline class="logo-line-2" points="20,96 20,66 36,55" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
+                                <polyline class="logo-line-3" points="36,96 36,38 60,16 84,38 84,96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
+                                <line class="logo-line-2" x1="60" y1="18" x2="60" y2="96" stroke="url(#goldLogoGrad)" stroke-width="6.5"/>
+                                <polyline class="logo-line-3" points="72,96 72,53 100,71 100,96" stroke="url(#goldLogoGrad)" stroke-width="6.5" stroke-linejoin="miter"/>
+                                <circle class="logo-spark" cx="60" cy="16" r="3" fill="#FFF3B0"/>
                             </svg>
                         </div>
                         <div class="font-brand text-2xl font-bold tracking-[0.16em] gold-gradient-text">NOVAFORMA</div>
@@ -576,7 +636,7 @@
                 <!-- Photo 1 -->
                 <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <!-- [PHOTO_PORTFOLIO_1]: Заміни на своє фото (наприклад: src="work1.jpg") -->
-                    <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80" 
+                    <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=85" 
                          alt="Reforma integral y mobiliario a medida" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
@@ -592,7 +652,7 @@
                 <!-- Photo 2 -->
                 <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <!-- [PHOTO_PORTFOLIO_2]: Заміни на своє фото (наприклад: src="work2.jpg") -->
-                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80" 
+                    <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1000&q=85" 
                          alt="Techos de pladur y climatización oculta" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
@@ -605,7 +665,7 @@
                 <!-- Photo 3 -->
                 <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <!-- [PHOTO_PORTFOLIO_3]: Заміни на своє фото (наприклад: src="work3.jpg") -->
-                    <img src="https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=900&q=80" 
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1000&q=85" 
                          alt="Solera perfecta y colocación de suelos" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
@@ -618,7 +678,7 @@
                 <!-- Photo 4 -->
                 <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <!-- [PHOTO_PORTFOLIO_4]: Заміни на своє фото (наприклад: src="work4.jpg") -->
-                    <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=900&q=80" 
+                    <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=85" 
                          alt="Montaje de cuadros eléctricos y cableado" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
@@ -631,7 +691,7 @@
                 <!-- Photo 5 -->
                 <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <!-- [PHOTO_PORTFOLIO_5]: Заміни на своє фото (наприклад: src="work5.jpg") -->
-                    <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=80" 
+                    <img src="https://images.unsplash.com/photo-1508514177221-188b1cf16e9d?auto=format&fit=crop&w=1000&q=85" 
                          alt="Placas solares y energía autónoma" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
@@ -644,13 +704,147 @@
                 <!-- Photo 6 -->
                 <div class="group relative overflow-hidden rounded-sm bg-card border border-gold/20 hover:border-gold transition duration-500 aspect-[4/3] shadow-xl">
                     <!-- [PHOTO_PORTFOLIO_6]: Заміни на своє фото (наприклад: src="work6.jpg") -->
-                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80" 
+                    <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?auto=format&fit=crop&w=1000&q=85" 
                          alt="Fontanería y baños llave en mano" 
                          class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
                     <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/35 to-transparent opacity-90"></div>
                     <div class="absolute bottom-0 left-0 p-6">
                         <span class="text-gold text-xs uppercase tracking-widest font-semibold" data-i18n="p6Cat">Fontanería y baños</span>
                         <h3 class="font-serif text-xl font-bold text-white mt-1" data-i18n="p6Title">Fontanería técnica y acabados en gres porcelánico</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK GEOGRAPHY BANNER (SPAIN & EUROPE) -->
+    <section class="py-14 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="luxury-card p-8 sm:p-10 rounded-sm bg-gradient-to-r from-[#131924] via-[#182030] to-[#111620] border border-gold/40">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8">
+                        <div class="inline-flex items-center space-x-2 text-gold text-xs font-bold uppercase tracking-[0.25em] mb-2">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span data-i18n="geoTag">Geografía de Trabajo</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3" data-i18n="geoTitle">
+                            Trabajamos en toda España — y viajamos a cualquier país de Europa
+                        </h3>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed" data-i18n="geoDesc">
+                            Nuestra base principal está en Barcelona y operamos en toda España (Cataluña, Madrid, Valencia, Alicante, Málaga, Marbella e islas). Para proyectos integrales de alto presupuesto y condiciones dignas, nuestro equipo de especialistas se desplaza a cualquier país de Europa (Francia, Portugal, Alemania, Suiza, Andorra, Italia y más).
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+                        <div class="p-4 rounded-sm bg-dark/70 border border-gold/30 flex items-center space-x-3.5">
+                            <div class="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center text-gold shrink-0">
+                                <i class="fa-solid fa-flag"></i>
+                            </div>
+                            <div>
+                                <div class="text-white font-bold text-sm" data-i18n="geoSpainTitle">Toda España</div>
+                                <div class="text-xs text-gray-400" data-i18n="geoSpainSub">Barcelona, Madrid, Costa Brava, Costa del Sol</div>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-sm bg-dark/70 border border-gold/30 flex items-center space-x-3.5">
+                            <div class="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center text-gold shrink-0">
+                                <i class="fa-solid fa-plane-departure"></i>
+                            </div>
+                            <div>
+                                <div class="text-white font-bold text-sm" data-i18n="geoEuTitle">Unión Europea (VIP)</div>
+                                <div class="text-xs text-gray-400" data-i18n="geoEuSub">Desplazamiento internacional para proyectos clave</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT REVIEWS SECTION -->
+    <section id="reviews" class="py-20 lg:py-24 bg-[#0B0E14] border-y border-gold/15 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-gold text-xs font-bold uppercase tracking-[0.28em]" data-i18n="revTag">Testimonios Verificados</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3" data-i18n="revTitle">Lo Que Dicen Nuestros Clientes</h2>
+                <div class="gold-divider">
+                    <span class="line"></span>
+                    <span class="diamond"></span>
+                    <span class="line"></span>
+                </div>
+                <p class="text-gray-400 text-sm sm:text-base mt-3" data-i18n="revSub">
+                    La confianza de propietarios particulares e inversores en España y Europa es nuestra mejor carta de presentación.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Review 1 -->
+                <div class="luxury-card p-7 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-gold text-sm space-x-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-gray-500">Barcelona • 120 m²</span>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6" data-i18n="rev1Text">
+                            «Contratamos a NOVAFORMA BCN para la reforma integral de nuestro piso en el Eixample: solera nueva, pladur con iluminación oculta, cuadro eléctrico completo y muebles de cocina a medida. Valentín y Kateryna cumplieron cada plazo con una limpieza y precisión impecables.»
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3.5 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-gold font-bold text-sm">
+                            JM
+                        </div>
+                        <div>
+                            <div class="text-white font-bold text-sm">Jordi Martínez</div>
+                            <div class="text-xs text-gold" data-i18n="rev1Role">Reforma integral llave en mano</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="luxury-card p-7 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-gold text-sm space-x-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-gray-500">Sitges • Villa</span>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6" data-i18n="rev2Text">
+                            «Nos instalaron placas solares con baterías de litio y conmutación automática, además de aire acondicionado por conductos y toda la fontanería nueva. Ahora la casa es 100% autónoma y el acabado del cuadro eléctrico parece una obra de ingeniería.»
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3.5 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-gold font-bold text-sm">
+                            EL
+                        </div>
+                        <div>
+                            <div class="text-white font-bold text-sm">Elena & Marc Laurent</div>
+                            <div class="text-xs text-gold" data-i18n="rev2Role">Energía solar (SES) y climatización</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="luxury-card p-7 rounded-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-gold text-sm space-x-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-xs text-gray-500">Perpignan / Costa Brava</span>
+                        </div>
+                        <p class="text-gray-300 text-sm leading-relaxed italic mb-6" data-i18n="rev3Text">
+                            «Acordamos condiciones dignas y el equipo viajó desde España para realizar nuestra reforma completa con vestidores y mobiliario a medida. Comunicación diaria con fotos y vídeos, cero sorpresas en el presupuesto y calidad superior.»
+                        </p>
+                    </div>
+                    <div class="flex items-center space-x-3.5 pt-4 border-t border-white/10">
+                        <div class="w-10 h-10 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-gold font-bold text-sm">
+                            AK
+                        </div>
+                        <div>
+                            <div class="text-white font-bold text-sm">Andrii Kovalenko</div>
+                            <div class="text-xs text-gold" data-i18n="rev3Role">Proyecto VIP con desplazamiento europeo</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -893,12 +1087,13 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-8">
             <div class="flex items-center space-x-4">
                 <div class="w-12 h-12 rounded-sm bg-[#111722] border border-gold/50 flex items-center justify-center p-1.5">
-                    <svg class="w-full h-full" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <line x1="14" y1="96" x2="106" y2="96" stroke="#D4AF37" stroke-width="6.5"/>
-                        <polyline points="20,96 20,66 36,55" stroke="#D4AF37" stroke-width="6.5"/>
-                        <polyline points="36,96 36,38 60,16 84,38 84,96" stroke="#D4AF37" stroke-width="6.5"/>
-                        <line x1="60" y1="18" x2="60" y2="96" stroke="#D4AF37" stroke-width="6.5"/>
-                        <polyline points="72,96 72,53 100,71 100,96" stroke="#D4AF37" stroke-width="6.5"/>
+                    <svg class="logo-svg w-full h-full" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <line class="logo-line-1" x1="14" y1="96" x2="106" y2="96" stroke="#D4AF37" stroke-width="6.5"/>
+                        <polyline class="logo-line-2" points="20,96 20,66 36,55" stroke="#D4AF37" stroke-width="6.5"/>
+                        <polyline class="logo-line-3" points="36,96 36,38 60,16 84,38 84,96" stroke="#D4AF37" stroke-width="6.5"/>
+                        <line class="logo-line-2" x1="60" y1="18" x2="60" y2="96" stroke="#D4AF37" stroke-width="6.5"/>
+                        <polyline class="logo-line-3" points="72,96 72,53 100,71 100,96" stroke="#D4AF37" stroke-width="6.5"/>
+                        <circle class="logo-spark" cx="60" cy="16" r="3" fill="#FFF3B0"/>
                     </svg>
                 </div>
                 <div>
@@ -935,13 +1130,15 @@
                 brandSub: "Reforma Premium",
                 navServices: "Servicios",
                 navPortfolio: "Proyectos",
+                navReviews: "Opiniones",
                 navContacts: "Dirección",
                 navBooking: "Reservas",
                 navCta: "Reservar",
-                heroBadge: "NOVAFORMA BCN • Construcción e Ingeniería de Élite",
+                heroBadge: "NOVAFORMA BCN • España y Europa",
+                heroGeoTag: "Toda España • Proyectos VIP en Europa",
                 heroTitle1: "Impecable",
                 heroTitle2: "Reforma Integral Llave en Mano",
-                heroDesc: "Todo tipo de trabajos de construcción y acabados de alta gama: solera y nivelación de suelos, pladur, electricidad y cuadros eléctricos, fontanería y saneamiento, climatización de todo tipo, energía solar autónoma (SES) y mobiliario a medida.",
+                heroDesc: "Todo tipo de trabajos de construcción y acabados de alta gama en España (y desplazamiento a cualquier país de Europa para proyectos de alto nivel): solera, pladur, electricidad y cuadros eléctricos, fontanería, climatización, energía solar autónoma (SES) y mobiliario a medida.",
                 heroBtnBook: "Reservar fechas de obra",
                 heroBtnCall: "Contactar con la dirección",
                 katerynaRole: "Directora • Kateryna",
@@ -976,17 +1173,33 @@
                 portTitle: "Ejemplos de Nuestros Proyectos",
                 portSub: "Cada obra se ejecuta con precisión milimétrica en la geometría de superficies, fiabilidad de las redes técnicas y una estética impecable.",
                 p1Cat: "Llave en mano y muebles",
-                p1Title: "Apartamentos modernos y mobiliario a medida",
+                p1Title: "Cocinas de diseño y mobiliario a medida",
                 p2Cat: "Pladur y climatización",
-                p2Title: "Techos multinivel y aire acondicionado por conductos",
+                p2Title: "Techos multinivel con LED oculto y aire por conductos",
                 p3Cat: "Solera y pavimentos",
                 p3Title: "Nivelación láser perfecta para parquet y porcelánico",
                 p4Cat: "Electricidad y cuadros",
-                p4Title: "Montaje de cuadros eléctricos y cableado nuevo",
+                p4Title: "Montaje de cuadros eléctricos e ingeniería de redes",
                 p5Cat: "Solar y autonomía",
-                p5Title: "Instalaciones fotovoltaicas y energía de respaldo",
+                p5Title: "Instalaciones fotovoltaicas (SES) y respaldo autónomo",
                 p6Cat: "Fontanería y baños",
-                p6Title: "Fontanería técnica y acabados en gres porcelánico",
+                p6Title: "Fontanería técnica y baños de lujo en porcelánico",
+                geoTag: "Geografía de Trabajo",
+                geoTitle: "Trabajamos en toda España — y viajamos a cualquier país de Europa",
+                geoDesc: "Nuestra base principal está en Barcelona y operamos en toda España (Cataluña, Madrid, Valencia, Alicante, Málaga, Marbella e islas). Para proyectos integrales de alto presupuesto y condiciones dignas, nuestro equipo de especialistas se desplaza a cualquier país de Europa (Francia, Portugal, Alemania, Suiza, Andorra, Italia y más).",
+                geoSpainTitle: "Toda España",
+                geoSpainSub: "Barcelona, Madrid, Costa Brava, Costa del Sol",
+                geoEuTitle: "Unión Europea (VIP)",
+                geoEuSub: "Desplazamiento internacional para proyectos clave",
+                revTag: "Testimonios Verificados",
+                revTitle: "Lo Que Dicen Nuestros Clientes",
+                revSub: "La confianza de propietarios particulares e inversores en España y Europa es nuestra mejor carta de presentación.",
+                rev1Text: "«Contratamos a NOVAFORMA BCN para la reforma integral de nuestro piso en el Eixample: solera nueva, pladur con iluminación oculta, cuadro eléctrico completo y muebles de cocina a medida. Valentín y Kateryna cumplieron cada plazo con una limpieza y precisión impecables.»",
+                rev1Role: "Reforma integral llave en mano",
+                rev2Text: "«Nos instalaron placas solares con baterías de litio y conmutación automática, además de aire acondicionado por conductos y toda la fontanería nueva. Ahora la casa es 100% autónoma y el acabado del cuadro eléctrico parece una obra de ingeniería.»",
+                rev2Role: "Energía solar (SES) y climatización",
+                rev3Text: "«Acordamos condiciones dignas y el equipo viajó desde España para realizar nuestra reforma completa con vestidores y mobiliario a medida. Comunicación diaria con fotos y vídeos, cero sorpresas en el presupuesto y calidad superior.»",
+                rev3Role: "Proyecto VIP con desplazamiento europeo",
                 mastersTag: "Contacto Directo",
                 mastersTitle: "Dirección de NOVAFORMA BCN",
                 directorLabel: "Directora",
@@ -997,7 +1210,7 @@
                 bookTag: "Reserva Online y SMS",
                 bookTitle: "Reservar reforma por fechas",
                 bookDesc: "Seleccione los servicios necesarios, indique las fechas de inicio y finalización estimada, y envíe su reserva al instante por SMS o WhatsApp a Kateryna o Valentín.",
-                bookGuarantee: "Consulta gratuita y presupuesto preliminar de reforma integral llave en mano.",
+                bookGuarantee: "Consulta gratuita y presupuesto preliminar en España y proyectos VIP en Europa.",
                 fNameLabel: "Su nombre *",
                 fNamePh: "Carlos",
                 fPhoneLabel: "Su teléfono *",
@@ -1015,139 +1228,38 @@
                 recValentyn: "Valentín — Gerente (+34 698 63 54 64)",
                 fDateStartLabel: "Fecha de inicio *",
                 fDateEndLabel: "Fecha de fin",
-                fAreaLabel: "Superficie (m²) / Inmueble",
+                fAreaLabel: "País / Ciudad / Superficie (m²)",
                 fCommentLabel: "Detalles del proyecto (electricidad, solar, muebles, fontanería, etc.)",
-                fCommentPh: "Indique los trabajos necesarios, dirección del inmueble o mejor hora para llamar...",
+                fCommentPh: "Indique país/ciudad (España u otro país de Europa), trabajos necesarios o mejor hora para llamar...",
                 fSubmitSms: "Reservar y enviar SMS",
                 fSubmitAll: "Otras opciones de envío",
                 succTitle: "¡Reserva de fechas preparada!",
                 succDesc: "Elija un canal para enviar su solicitud al instante:",
                 sendSms: "Enviar SMS",
                 callNow: "Llamar",
-                footerSub: "Reforma Integral • Solera • Pladur • Electricidad • Fontanería • Clima • Solar • Muebles",
+                footerSub: "España y Europa • Reforma Integral • Solera • Pladur • Electricidad • Fontanería • Clima • Solar • Muebles",
                 footerCopy: "© 2026 NOVAFORMA BCN. Todos los derechos reservados.",
                 smsHeader: "RESERVA DE REFORMA (NOVAFORMA BCN)",
                 smsName: "Nombre",
                 smsPhone: "Tel",
                 smsService: "Trabajo",
-                smsArea: "Inmueble/m²",
+                smsArea: "Ubicación/m²",
                 smsDates: "Fechas",
                 smsDetails: "Detalles"
-            },
-            pt: {
-                brandSub: "Remodelação Luxo",
-                navServices: "Serviços",
-                navPortfolio: "Portfólio",
-                navContacts: "Direção",
-                navBooking: "Reserva",
-                navCta: "Reservar",
-                heroBadge: "NOVAFORMA BCN • Construção e Engenharia de Elite",
-                heroTitle1: "Impecável",
-                heroTitle2: "Remodelação Chave na Mão",
-                heroDesc: "Todos os tipos de obras e acabamentos de luxo: betonilha, pladur, eletricidade e quadros elétricos, abastecimento de água e esgotos, climatização, energia solar autónoma (SES) e mobiliário por medida.",
-                heroBtnBook: "Reservar Datas da Obra",
-                heroBtnCall: "Contactar a Direção",
-                katerynaRole: "Diretora • Kateryna",
-                valentynRole: "Gerente • Valentín",
-                emblemCaption: "Precisão arquitetónica, materiais premium e total independência energética para o seu imóvel",
-                stat1: "Garantia Oficial de Qualidade",
-                stat2: "Da Betonilha ao Mobiliário",
-                stat3Val: "Solar + ATS",
-                stat3: "Autonomia Energética Total",
-                stat4: "Relatórios Foto e Vídeo",
-                servTag: "Especialidades",
-                servTitle: "Gama Completa Chave na Mão",
-                servSub: "Executamos todas as etapas para criar uma habitação ou espaço comercial moderno, energeticamente independente e confortável.",
-                s1Title: "Construção e Remodelação Chave na Mão",
-                s1Desc: "Todos os tipos de construção e acabamentos: demolição, redistribuição, estuque, barramento, pintura, cerâmica e entrega completa.",
-                s2Title: "Betonilha e Regularização",
-                s2Desc: "Betonilha semi-seca, tradicional e autonivelante perfeitamente plana para pavimento flutuante, parquet ou cerâmica. Isolamento acústico.",
-                s3Title: "Trabalhos em Pladur",
-                s3Desc: "Tetos falsos multinível, alhetas de sombra, sancas ocultas para LED e cortinados, divisórias acústicas e estruturas arquitetónicas.",
-                s4Title: "Águas e Saneamento",
-                s4Desc: "Instalação, substituição e restauro de redes de abastecimento de água e esgotos, coletores, autoclismos embutidos, filtragem e piso radiante.",
-                s5Title: "Eletricidade e Quadros Elétricos",
-                s5Desc: "Reparação e substituição completa de cablagem elétrica, montagem de quadros de distribuição, proteções, iluminação e terra.",
-                s6Title: "Sistemas de Ar Condicionado",
-                s6Desc: "Projeto, pré-instalação em obra e montagem de sistemas de ar condicionado de todos os tipos: split, multi-split, condutas e cassete.",
-                s7Title: "Energia Autónoma e Solar (SES)",
-                s7Desc: "Instalação de centrais solares (SES), inversores híbridos, baterias (LiFePO4) e comutação automática de reserva para total independência energética.",
-                s8Title: "Mobiliário por Medida",
-                s8Desc: "Fabrico de móveis planeados e embutidos por encomenda: cozinhas, closets, roupeiros, móveis de casa de banho e sala com ferragens premium.",
-                bookService: "Reservar",
-                portTag: "Portfólio NOVAFORMA BCN",
-                portTitle: "Projetos Realizados",
-                portSub: "Cada obra é executada com precisão milimétrica nas superfícies, fiabilidade das redes técnicas e estética superior.",
-                p1Cat: "Chave na Mão e Móveis",
-                p1Title: "Apartamentos Modernos e Mobiliário por Medida",
-                p2Cat: "Pladur e Climatização",
-                p2Title: "Tetos Multinível e Ar Condicionado Oculto",
-                p3Cat: "Betonilha e Pavimento",
-                p3Title: "Base Perfeita para Parquet e Cerâmica",
-                p4Cat: "Eletricidade e Quadros",
-                p4Title: "Montagem de Quadros Elétricos e Cablagem",
-                p5Cat: "Energia Solar e Autonomia",
-                p5Title: "Centrais Solares e Energia de Reserva",
-                p6Cat: "Águas e Casas de Banho",
-                p6Title: "Canalização Técnica e Grés Porcelânico",
-                mastersTag: "Contacto Direto",
-                mastersTitle: "Direção da NOVAFORMA BCN",
-                directorLabel: "Diretora",
-                managerLabel: "Gerente / Chefe de Obra",
-                nameKateryna: "Kateryna",
-                nameValentyn: "Valentín",
-                btnCall: "Ligar",
-                bookTag: "Agendamento Online e SMS",
-                bookTitle: "Reservar Remodelação por Datas",
-                bookDesc: "Selecione os serviços pretendidos, indique as datas de início e conclusão prevista, e envie imediatamente por SMS ou WhatsApp para Kateryna ou Valentín.",
-                bookGuarantee: "Consulta gratuita e orçamento preliminar chave na mão.",
-                fNameLabel: "O seu nome *",
-                fNamePh: "Alexandre",
-                fPhoneLabel: "O seu telefone *",
-                fServiceLabel: "Tipo de serviço *",
-                optTurnkey: "Todos os trabalhos de construção e acabamentos (Chave na Mão)",
-                optScreed: "Betonilha / Regularização de Piso",
-                optDrywall: "Trabalhos em Pladur (Gesso Cartonado)",
-                optPlumbing: "Instalação / restauro de água e esgotos",
-                optElectric: "Reparação / substituição elétrica e quadros",
-                optHvac: "Sistemas de ar condicionado de todos os tipos",
-                optSolar: "Alimentação autónoma, Energia Solar (SES)",
-                optFurniture: "Mobiliário por encomenda individual",
-                fRecipientLabel: "Enviar pedido para",
-                recKateryna: "Kateryna — Diretora (+34 688 20 91 99)",
-                recValentyn: "Valentín — Gerente (+34 698 63 54 64)",
-                fDateStartLabel: "Data de início *",
-                fDateEndLabel: "Data de conclusão",
-                fAreaLabel: "Área (m²) / Imóvel",
-                fCommentLabel: "Detalhes do pedido (eletricidade, solar, móveis, águas, etc.)",
-                fCommentPh: "Indique os trabalhos pretendidos, morada ou melhor hora para contacto...",
-                fSubmitSms: "Reservar e Enviar SMS",
-                fSubmitAll: "Outras Opções de Envio",
-                succTitle: "Reserva de Datas Pronta!",
-                succDesc: "Escolha um canal abaixo para enviar a sua reserva imediatamente:",
-                sendSms: "Enviar SMS",
-                callNow: "Ligar Agora",
-                footerSub: "Chave na Mão • Betonilha • Pladur • Eletricidade • Águas • Climatização • Solar • Móveis",
-                footerCopy: "© 2026 NOVAFORMA BCN. Todos os direitos reservados.",
-                smsHeader: "RESERVA DE REMODELAÇÃO (NOVAFORMA BCN)",
-                smsName: "Nome",
-                smsPhone: "Tel",
-                smsService: "Serviço",
-                smsArea: "Imóvel/m²",
-                smsDates: "Datas",
-                smsDetails: "Detalhes"
             },
             en: {
                 brandSub: "Luxury Renovation",
                 navServices: "Services",
                 navPortfolio: "Portfolio",
+                navReviews: "Reviews",
                 navContacts: "Management",
                 navBooking: "Booking",
                 navCta: "Book Now",
-                heroBadge: "NOVAFORMA BCN • Elite Construction & Engineering",
+                heroBadge: "NOVAFORMA BCN • Spain & Europe",
+                heroGeoTag: "All Spain • VIP Projects Across Europe",
                 heroTitle1: "Flawless",
                 heroTitle2: "Turnkey Renovation",
-                heroDesc: "All types of premium construction and finishing works: floor screeding, drywall, electrical wiring & panels, water supply & drainage, all types of air conditioning, autonomous solar power (SES), and custom-made furniture.",
+                heroDesc: "All types of premium construction and finishing works across Spain (and travel to any European country for well-budgeted projects): floor screeding, drywall, electrical wiring & panels, water supply & drainage, air conditioning, autonomous solar power (SES), and custom-made furniture.",
                 heroBtnBook: "Book Renovation Dates",
                 heroBtnCall: "Contact Management",
                 katerynaRole: "Director • Kateryna",
@@ -1182,17 +1294,33 @@
                 portTitle: "Featured Projects",
                 portSub: "Every project is delivered with precision attention to surface geometry, reliable engineering networks, and refined aesthetics.",
                 p1Cat: "Turnkey & Furniture",
-                p1Title: "Modern Apartments & Custom Furniture",
+                p1Title: "Designer Kitchens & Bespoke Furniture",
                 p2Cat: "Drywall & Climate",
-                p2Title: "Multi-Level Ceilings & Concealed HVAC",
+                p2Title: "Multi-Level LED Ceilings & Concealed HVAC",
                 p3Cat: "Screed & Flooring",
-                p3Title: "Laser-Flat Base for Parquet & Tile",
+                p3Title: "Laser-Flat Base for Parquet & Porcelain",
                 p4Cat: "Electrical & Panels",
-                p4Title: "Distribution Panels & Rewiring",
+                p4Title: "Distribution Panels & Engineering Wiring",
                 p5Cat: "Solar & Backup Power",
-                p5Title: "Solar Power Plants & Autonomous Backup",
+                p5Title: "Solar Power Plants (SES) & Autonomous Backup",
                 p6Cat: "Plumbing & Bathrooms",
-                p6Title: "Engineering Plumbing & Porcelain Tile",
+                p6Title: "Engineering Plumbing & Luxury Porcelain Bathrooms",
+                geoTag: "Service Geography",
+                geoTitle: "Based in Spain — Available for Projects Across Europe",
+                geoDesc: "Our main base is in Barcelona and we operate across all of Spain (Catalonia, Madrid, Valencia, Alicante, Málaga, Marbella, and islands). For full-scale projects with attractive compensation, our team travels to any European country (France, Portugal, Germany, Switzerland, Andorra, Italy, and beyond).",
+                geoSpainTitle: "All Across Spain",
+                geoSpainSub: "Barcelona, Madrid, Costa Brava, Costa del Sol",
+                geoEuTitle: "European Union (VIP)",
+                geoEuSub: "International travel for turnkey projects",
+                revTag: "Verified Reviews",
+                revTitle: "What Our Clients Say",
+                revSub: "The trust of private homeowners and investors in Spain and across Europe is our strongest recommendation.",
+                rev1Text: "«We hired NOVAFORMA BCN for a full turnkey renovation of our apartment in Eixample: new screed, drywall with hidden LED lighting, full electrical panel, and custom kitchen furniture. Valentín and Kateryna met every deadline with spotless cleanliness and precision.»",
+                rev1Role: "Full turnkey apartment renovation",
+                rev2Text: "«They installed rooftop solar panels with lithium batteries and automatic backup transfer, plus ducted air conditioning and brand-new plumbing. Our villa is now 100% energy-independent, and the electrical panel looks like precision engineering.»",
+                rev2Role: "Solar power (SES) & climate control",
+                rev3Text: "«We agreed on competitive terms and the crew traveled from Spain to complete our full renovation with walk-in closets and bespoke furniture. Daily photo and video updates, zero budget surprises, and top-tier European craftsmanship.»",
+                rev3Role: "VIP cross-border European project",
                 mastersTag: "Direct Contact",
                 mastersTitle: "NOVAFORMA BCN Leadership",
                 directorLabel: "Director",
@@ -1203,7 +1331,7 @@
                 bookTag: "Online Reservation & SMS",
                 bookTitle: "Book Renovation Dates",
                 bookDesc: "Choose the required services, select your start and target completion dates, and instantly send your booking via SMS or WhatsApp to Kateryna or Valentín.",
-                bookGuarantee: "Free consultation and preliminary turnkey cost estimate.",
+                bookGuarantee: "Free consultation and preliminary estimate in Spain & VIP European projects.",
                 fNameLabel: "Your Name *",
                 fNamePh: "Alexander",
                 fPhoneLabel: "Your Phone *",
@@ -1221,22 +1349,22 @@
                 recValentyn: "Valentín — Manager (+34 698 63 54 64)",
                 fDateStartLabel: "Start Date *",
                 fDateEndLabel: "End Date",
-                fAreaLabel: "Area (m²) / Property",
+                fAreaLabel: "Country / City / Area (m²)",
                 fCommentLabel: "Order Details (electrical, solar, furniture, plumbing, etc.)",
-                fCommentPh: "Specify required works, property address, or best time to call...",
+                fCommentPh: "Specify country/city (Spain or another EU country), required works, or best time to call...",
                 fSubmitSms: "Book & Send SMS",
                 fSubmitAll: "Other Sending Options",
                 succTitle: "Date Booking Ready!",
                 succDesc: "Choose a channel below to send your pre-filled booking instantly:",
                 sendSms: "Send SMS",
                 callNow: "Call Now",
-                footerSub: "Turnkey Renovation • Screed • Drywall • Electrical • Plumbing • HVAC • Solar • Custom Furniture",
+                footerSub: "Spain & Europe • Turnkey Renovation • Screed • Drywall • Electrical • Plumbing • HVAC • Solar • Custom Furniture",
                 footerCopy: "© 2026 NOVAFORMA BCN. All rights reserved.",
                 smsHeader: "RENOVATION BOOKING (NOVAFORMA BCN)",
                 smsName: "Name",
                 smsPhone: "Phone",
                 smsService: "Work",
-                smsArea: "Property/m²",
+                smsArea: "Location/m²",
                 smsDates: "Dates",
                 smsDetails: "Details"
             },
@@ -1244,13 +1372,15 @@
                 brandSub: "Rénovation Luxe",
                 navServices: "Services",
                 navPortfolio: "Réalisations",
+                navReviews: "Avis Clients",
                 navContacts: "Direction",
                 navBooking: "Réservation",
                 navCta: "Réserver",
-                heroBadge: "NOVAFORMA BCN • Construction & Ingénierie d'Élite",
+                heroBadge: "NOVAFORMA BCN • Espagne & Europe",
+                heroGeoTag: "Toute l'Espagne • Projets VIP en Europe",
                 heroTitle1: "L'Excellence de la",
                 heroTitle2: "Rénovation Clé en Main",
-                heroDesc: "Tous travaux de construction et finitions haut de gamme : chape de sol, placo, électricité et tableaux électriques, plomberie et évacuation, climatisation tous types, alimentation autonome solaire (SES) et mobilier sur mesure.",
+                heroDesc: "Tous travaux de construction et finitions haut de gamme en Espagne (et déplacement dans tout autre pays d'Europe pour des projets rémunérateurs) : chape, placo, électricité, plomberie, climatisation, énergie solaire autonome (SES) et mobilier sur mesure.",
                 heroBtnBook: "Réserver des Dates",
                 heroBtnCall: "Contacter la Direction",
                 katerynaRole: "Directrice • Kateryna",
@@ -1285,17 +1415,33 @@
                 portTitle: "Nos Réalisations",
                 portSub: "Chaque chantier est réalisé avec une précision chirurgicale sur les surfaces, la fiabilité des réseaux et l'esthétique.",
                 p1Cat: "Clé en Main & Mobilier",
-                p1Title: "Appartements Modernes et Mobilier sur Mesure",
+                p1Title: "Cuisines Design et Mobilier sur Mesure",
                 p2Cat: "Placo & Climatisation",
-                p2Title: "Plafonds Multi-Niveaux et Climatisation Gainable",
+                p2Title: "Plafonds LED Multi-Niveaux et Climatisation Gainable",
                 p3Cat: "Chape & Sols",
                 p3Title: "Planéité Parfaite pour Parquet et Carrelage",
                 p4Cat: "Électricité & Tableaux",
-                p4Title: "Pose de Tableaux Électriques et Câblage",
+                p4Title: "Pose de Tableaux Électriques et Ingénierie Réseaux",
                 p5Cat: "Solaire & Autonomie",
-                p5Title: "Centrales Solaires et Alimentation de Secours",
+                p5Title: "Centrales Solaires (SES) et Alimentation de Secours",
                 p6Cat: "Plomberie & Salles de Bain",
-                p6Title: "Plomberie Technique et Grès Cérame",
+                p6Title: "Plomberie Technique et Salles de Bain de Luxe",
+                geoTag: "Zone d'Intervention",
+                geoTitle: "Nous travaillons dans toute l'Espagne — et dans toute l'Europe",
+                geoDesc: "Basés à Barcelone, nous intervenons dans toute l'Espagne (Catalogne, Madrid, Valence, Alicante, Málaga, Marbella et îles). Pour des projets complets bien rémunérés, notre équipe d'artisans se déplace partout en Europe (France, Portugal, Allemagne, Suisse, Andorre, Italie, etc.).",
+                geoSpainTitle: "Toute l'Espagne",
+                geoSpainSub: "Barcelone, Madrid, Costa Brava, Costa del Sol",
+                geoEuTitle: "Union Européenne (VIP)",
+                geoEuSub: "Déplacement international pour projets d'envergure",
+                revTag: "Témoignages Vérifiés",
+                revTitle: "Ce Que Disent Nos Clients",
+                revSub: "La confiance des propriétaires et investisseurs en Espagne et en Europe est notre meilleure référence.",
+                rev1Text: "« Nous avons confié à NOVAFORMA BCN la rénovation complète de notre appartement à l'Eixample : chape neuve, placo avec éclairage LED caché, tableau électrique complet et cuisine sur mesure. Valentín et Kateryna ont tenu tous les délais avec une précision remarquable. »",
+                rev1Role: "Rénovation intégrale clé en main",
+                rev2Text: "« Ils ont installé nos panneaux solaires avec batteries lithium et basculement automatique, ainsi que la climatisation gainable et toute la plomberie. La maison est 100% autonome et le tableau électrique est d'une finition exemplaire. »",
+                rev2Role: "Énergie solaire (SES) & climatisation",
+                rev3Text: "« Nous avons convenu de bonnes conditions et l'équipe est venue d'Espagne pour réaliser notre rénovation complète avec dressings et meubles sur mesure. Suivi photo et vidéo quotidien, zéro mauvaise surprise. »",
+                rev3Role: "Projet VIP avec déplacement européen",
                 mastersTag: "Contact Direct",
                 mastersTitle: "Direction de NOVAFORMA BCN",
                 directorLabel: "Directrice",
@@ -1306,7 +1452,7 @@
                 bookTag: "Réservation en Ligne & SMS",
                 bookTitle: "Réserver vos Dates de Travaux",
                 bookDesc: "Sélectionnez les prestations souhaitées, indiquez les dates de début et de fin prévue, et envoyez instantanément par SMS ou WhatsApp à Kateryna ou Valentín.",
-                bookGuarantee: "Consultation gratuite et estimation préliminaire clé en main.",
+                bookGuarantee: "Consultation gratuite et estimation préliminaire en Espagne et projets VIP en Europe.",
                 fNameLabel: "Votre nom *",
                 fNamePh: "Alexandre",
                 fPhoneLabel: "Votre téléphone *",
@@ -1324,22 +1470,22 @@
                 recValentyn: "Valentín — Gérant (+34 698 63 54 64)",
                 fDateStartLabel: "Date de début *",
                 fDateEndLabel: "Date de fin",
-                fAreaLabel: "Surface (m²) / Bien",
+                fAreaLabel: "Pays / Ville / Surface (m²)",
                 fCommentLabel: "Détails de la commande (électricité, solaire, mobilier, plomberie...)",
-                fCommentPh: "Précisez les travaux souhaités, l'adresse ou vos disponibilités...",
+                fCommentPh: "Précisez le pays/ville (Espagne ou autre pays d'Europe), les travaux souhaités...",
                 fSubmitSms: "Réserver et Envoyer SMS",
                 fSubmitAll: "Autres Modes d'Envoi",
                 succTitle: "Réservation de Dates Prête !",
                 succDesc: "Choisissez un canal ci-dessous pour envoyer votre demande instantanément :",
                 sendSms: "Envoyer SMS",
                 callNow: "Appeler",
-                footerSub: "Clé en Main • Chape • Placo • Électricité • Plomberie • Climatisation • Solaire • Mobilier",
+                footerSub: "Espagne & Europe • Clé en Main • Chape • Placo • Électricité • Plomberie • Climatisation • Solaire • Mobilier",
                 footerCopy: "© 2026 NOVAFORMA BCN. Tous droits réservés.",
                 smsHeader: "RÉSERVATION DE TRAVAUX (NOVAFORMA BCN)",
                 smsName: "Nom",
                 smsPhone: "Tél",
                 smsService: "Travaux",
-                smsArea: "Bien/m²",
+                smsArea: "Lieu/m²",
                 smsDates: "Dates",
                 smsDetails: "Détails"
             },
@@ -1347,13 +1493,15 @@
                 brandSub: "Преміум Ремонт",
                 navServices: "Послуги",
                 navPortfolio: "Наші роботи",
+                navReviews: "Відгуки",
                 navContacts: "Керівництво",
                 navBooking: "Бронювання",
                 navCta: "Замовити",
-                heroBadge: "NOVAFORMA BCN • Елітне будівництво та інженерія",
+                heroBadge: "NOVAFORMA BCN • Іспанія та Європа",
+                heroGeoTag: "Вся Іспанія • Виїзд у країни Європи",
                 heroTitle1: "Бездоганний",
                 heroTitle2: "Євроремонт під ключ",
-                heroDesc: "Усі види будівельних та оздоблювальних робіт преміум-класу: стяжка підлоги, гіпсокартон, електрика, водопостачання, кондиціонування, автономне живлення (СЕС) та виготовлення меблів за індивідуальним замовленням.",
+                heroDesc: "Усі види будівельних та оздоблювальних робіт преміум-класу в Іспанії (а за гідну оплату виїжджаємо й в інші країни Європи): стяжка підлоги, гіпсокартон, електрика, водопостачання, кондиціонування, автономне живлення (СЕС) та меблі на замовлення.",
                 heroBtnBook: "Забронювати дату ремонту",
                 heroBtnCall: "Зв'язатися з керівництвом",
                 katerynaRole: "Директор • Катерина",
@@ -1388,17 +1536,33 @@
                 portTitle: "Приклади наших об'єктів",
                 portSub: "Кожен об'єкт виконується з ювелірною увагою до геометрії площин, надійності інженерних мереж та бездоганної естетики.",
                 p1Cat: "Під ключ та меблі",
-                p1Title: "Сучасні апартаменти та індивідуальні меблі",
+                p1Title: "Дизайнерські кухні та індивідуальні меблі",
                 p2Cat: "Гіпсокартон та клімат",
-                p2Title: "Багаторівневі стелі та приховане кондиціонування",
+                p2Title: "Багаторівневі LED-стелі та приховане кондиціонування",
                 p3Cat: "Стяжка та підлога",
-                p3Title: "Ідеальна площина під паркет та плитку",
+                p3Title: "Ідеальна площина під паркет та керамограніт",
                 p4Cat: "Електрика та щитки",
-                p4Title: "Монтаж розподільних щитків та проводки",
+                p4Title: "Монтаж розподільних щитків та інженерних мереж",
                 p5Cat: "СЕС та автономність",
-                p5Title: "Сонячні електростанції та резервне живлення",
+                p5Title: "Сонячні електростанції (СЕС) та резервне живлення",
                 p6Cat: "Водопостачання та санвузли",
-                p6Title: "Інженерна сантехніка та керамограніт",
+                p6Title: "Інженерна сантехніка та преміальні ванні кімнати",
+                geoTag: "Географія роботи",
+                geoTitle: "Працюємо по всій Іспанії — а за гідну оплату виїжджаємо в інші країни Європи",
+                geoDesc: "Наша основна база знаходиться в Барселоні, працюємо по всій Іспанії (Каталонія, Мадрид, Валенсія, Аліканте, Малага, Марбелья та острови). Для комплексних об'єктів із гідною оплатою наша бригада досвідчених майстрів готова виїхати в будь-яку країну Європи (Франція, Португалія, Німеччина, Швейцарія, Андорра, Італія тощо).",
+                geoSpainTitle: "Вся Іспанія",
+                geoSpainSub: "Барселона, Мадрид, Коста-Брава, Коста-дель-Соль",
+                geoEuTitle: "Країни Європи (VIP)",
+                geoEuSub: "Виїзд бригади на об'єкти з гідним бюджетом",
+                revTag: "Перевірені відгуки",
+                revTitle: "Відгуки наших клієнтів",
+                revSub: "Довіра власників нерухомості та інвесторів в Іспанії та Європі — наша найкраща рекомендація.",
+                rev1Text: "«Замовляли в NOVAFORMA BCN капітальний ремонт квартири в Барселоні під ключ: нова стяжка, гіпсокартон із прихованою підсвіткою, збірка електрощитка та кухня на замовлення. Валентин і Катерина все зробили в строк, чисто й з ювелірною точністю.»",
+                rev1Role: "Євроремонт квартири під ключ",
+                rev2Text: "«Хлопці встановили сонячну електростанцію з літієвими акумуляторами та АВР, канальні кондиціонери й повністю переробили водопостачання. Будинок тепер на 100% автономний, а збірка щитка виглядає як взірець інженерії.»",
+                rev2Role: "Сонячні панелі (СЕС) та клімат",
+                rev3Text: "«Домовилися про гідну оплату, і бригада приїхала з Іспанії зробити нам повний ремонт з гардеробними та меблями на замовлення. Щоденні фото- та відеозвіти, жодних прихованих доплат і найвища якість.»",
+                rev3Role: "VIP-проєкт із виїздом у Європу",
                 mastersTag: "Прямий контакт",
                 mastersTitle: "Керівництво NOVAFORMA BCN",
                 directorLabel: "Директор",
@@ -1409,7 +1573,7 @@
                 bookTag: "Онлайн-бронювання та SMS",
                 bookTitle: "Забронювати ремонт на дати",
                 bookDesc: "Оберіть потрібні послуги, вкажіть дати початку та орієнтовного завершення, і миттєво відправте бронювання по SMS або в месенджер Катерині чи Валентину.",
-                bookGuarantee: "Безкоштовна консультація та попередній розрахунок вартості робіт під ключ.",
+                bookGuarantee: "Безкоштовна консультація та розрахунок вартості в Іспанії й під виїзд у Європу.",
                 fNameLabel: "Ваше ім'я *",
                 fNamePh: "Олександр",
                 fPhoneLabel: "Ваш телефон *",
@@ -1427,36 +1591,159 @@
                 recValentyn: "Валентин — Керівник (+34 698 63 54 64)",
                 fDateStartLabel: "Дата початку *",
                 fDateEndLabel: "Дата завершення",
-                fAreaLabel: "Площа (м²) / Об'єкт",
+                fAreaLabel: "Країна / Місто / Площа (м²)",
                 fCommentLabel: "Деталі замовлення (електрика, СЕС, меблі, сантехніка тощо)",
-                fCommentPh: "Вкажіть які роботи потрібні, адресу об'єкта або зручний час для дзвінка...",
+                fCommentPh: "Вкажіть країну/місто (Іспанія або інша країна Європи), які роботи потрібні...",
                 fSubmitSms: "Забронювати та відправити SMS",
                 fSubmitAll: "Інші способи відправки",
                 succTitle: "Бронювання на дати сформовано!",
                 succDesc: "Оберіть зручний канал, щоб миттєво відправити сформовану заявку:",
                 sendSms: "Відправити SMS",
                 callNow: "Подзвонити",
-                footerSub: "Ремонт під ключ • Стяжка • Гіпсокартон • Електрика • Сантехніка • Клімат • СЕС • Меблі",
+                footerSub: "Іспанія та Європа • Ремонт під ключ • Стяжка • Гіпсокартон • Електрика • Сантехніка • Клімат • СЕС • Меблі",
                 footerCopy: "© 2026 NOVAFORMA BCN. Всі права захищено.",
                 smsHeader: "БРОНЮВАННЯ РЕМОНТУ (NOVAFORMA BCN)",
                 smsName: "Ім'я",
                 smsPhone: "Тел",
                 smsService: "Роботи",
-                smsArea: "Об'єкт/Площа",
+                smsArea: "Місто/Площа",
                 smsDates: "Дати",
                 smsDetails: "Деталі"
+            },
+            pt: {
+                brandSub: "Remodelação Luxo",
+                navServices: "Serviços",
+                navPortfolio: "Portfólio",
+                navReviews: "Avaliações",
+                navContacts: "Direção",
+                navBooking: "Reserva",
+                navCta: "Reservar",
+                heroBadge: "NOVAFORMA BCN • Espanha e Europa",
+                heroGeoTag: "Toda a Espanha • Projetos VIP na Europa",
+                heroTitle1: "Impecável",
+                heroTitle2: "Remodelação Chave na Mão",
+                heroDesc: "Todos os tipos de obras e acabamentos de luxo em Espanha (com deslocação a qualquer país da Europa para projetos bem remunerados): betonilha, pladur, eletricidade e quadros elétricos, águas e esgotos, climatização, energia solar autónoma (SES) e mobiliário por medida.",
+                heroBtnBook: "Reservar Datas da Obra",
+                heroBtnCall: "Contactar a Direção",
+                katerynaRole: "Diretora • Kateryna",
+                valentynRole: "Gerente • Valentín",
+                emblemCaption: "Precisão arquitetónica, materiais premium e total independência energética para o seu imóvel",
+                stat1: "Garantia Oficial de Qualidade",
+                stat2: "Da Betonilha ao Mobiliário",
+                stat3Val: "Solar + ATS",
+                stat3: "Autonomia Energética Total",
+                stat4: "Relatórios Foto e Vídeo",
+                servTag: "Especialidades",
+                servTitle: "Gama Completa Chave na Mão",
+                servSub: "Executamos todas as etapas para criar uma habitação ou espaço comercial moderno, energeticamente independente e confortável.",
+                s1Title: "Construção e Remodelação Chave na Mão",
+                s1Desc: "Todos os tipos de construção e acabamentos: demolição, redistribuição, estuque, barramento, pintura, cerâmica e entrega completa.",
+                s2Title: "Betonilha e Regularização",
+                s2Desc: "Betonilha semi-seca, tradicional e autonivelante perfeitamente plana para pavimento flutuante, parquet ou cerâmica. Isolamento acústico.",
+                s3Title: "Trabalhos em Pladur",
+                s3Desc: "Tetos falsos multinível, alhetas de sombra, sancas ocultas para LED e cortinados, divisórias acústicas e estruturas arquitetónicas.",
+                s4Title: "Águas e Saneamento",
+                s4Desc: "Instalação, substituição e restauro de redes de abastecimento de água e esgotos, coletores, autoclismos embutidos, filtragem e piso radiante.",
+                s5Title: "Eletricidade e Quadros Elétricos",
+                s5Desc: "Reparação e substituição completa de cablagem elétrica, montagem de quadros de distribuição, proteções, iluminação e terra.",
+                s6Title: "Sistemas de Ar Condicionado",
+                s6Desc: "Projeto, pré-instalação em obra e montagem de sistemas de ar condicionado de todos os tipos: split, multi-split, condutas e cassete.",
+                s7Title: "Energia Autónoma e Solar (SES)",
+                s7Desc: "Instalação de centrais solares (SES), inversores híbridos, baterias (LiFePO4) e comutação automática de reserva para total independência energética.",
+                s8Title: "Mobiliário por Medida",
+                s8Desc: "Fabrico de móveis planeados e embutidos por encomenda: cozinhas, closets, roupeiros, móveis de casa de banho e sala com ferragens premium.",
+                bookService: "Reservar",
+                portTag: "Portfólio NOVAFORMA BCN",
+                portTitle: "Projetos Realizados",
+                portSub: "Cada obra é executada com precisão milimétrica nas superfícies, fiabilidade das redes técnicas e estética superior.",
+                p1Cat: "Chave na Mão e Móveis",
+                p1Title: "Cozinhas de Design e Mobiliário por Medida",
+                p2Cat: "Pladur e Climatização",
+                p2Title: "Tetos Multinível com LED e Ar Condicionado Oculto",
+                p3Cat: "Betonilha e Pavimento",
+                p3Title: "Base Perfeita para Parquet e Cerâmica",
+                p4Cat: "Eletricidade e Quadros",
+                p4Title: "Montagem de Quadros Elétricos e Engenharia de Redes",
+                p5Cat: "Energia Solar e Autonomia",
+                p5Title: "Centrais Solares (SES) e Energia de Reserva",
+                p6Cat: "Águas e Casas de Banho",
+                p6Title: "Canalização Técnica e Casas de Banho de Luxo",
+                geoTag: "Geografia de Atuação",
+                geoTitle: "Trabalhamos em toda a Espanha — e deslocamo-nos a qualquer país da Europa",
+                geoDesc: "A nossa base principal fica em Barcelona e atuamos em toda a Espanha (Catalunha, Madrid, Valência, Alicante, Málaga, Marbella e ilhas). Para projetos integrais com boa remuneração, a nossa equipa desloca-se a qualquer país da Europa (Portugal, França, Alemanha, Suíça, Andorra, Itália e mais).",
+                geoSpainTitle: "Toda a Espanha",
+                geoSpainSub: "Barcelona, Madrid, Costa Brava, Costa del Sol",
+                geoEuTitle: "União Europeia (VIP)",
+                geoEuSub: "Deslocação internacional para projetos chave na mão",
+                revTag: "Avaliações Verificadas",
+                revTitle: "O Que Dizem os Nossos Clientes",
+                revSub: "A confiança de proprietários e investidores em Espanha e na Europa é a nossa melhor recomendação.",
+                rev1Text: "«Contratámos a NOVAFORMA BCN para a remodelação total do nosso apartamento em Barcelona: betonilha nova, pladur com LED oculto, quadro elétrico completo e cozinha por medida. O Valentín e a Kateryna cumpriram todos os prazos com limpeza e precisão impecáveis.»",
+                rev1Role: "Remodelação integral chave na mão",
+                rev2Text: "«Instalaram painéis solares com baterias de lítio e comutação automática, além de ar condicionado por condutas e canalização nova. A casa está 100% autónoma e o acabamento do quadro elétrico é exemplar.»",
+                rev2Role: "Energia solar (SES) e climatização",
+                rev3Text: "«Acordámos boas condições e a equipa veio de Espanha para realizar a nossa remodelação completa com closets e móveis por medida. Relatórios diários com fotos e vídeos e qualidade superior.»",
+                rev3Role: "Projeto VIP com deslocação na Europa",
+                mastersTag: "Contacto Direto",
+                mastersTitle: "Direção da NOVAFORMA BCN",
+                directorLabel: "Diretora",
+                managerLabel: "Gerente / Chefe de Obra",
+                nameKateryna: "Kateryna",
+                nameValentyn: "Valentín",
+                btnCall: "Ligar",
+                bookTag: "Agendamento Online e SMS",
+                bookTitle: "Reservar Remodelação por Datas",
+                bookDesc: "Selecione os serviços pretendidos, indique as datas de início e conclusão prevista, e envie imediatamente por SMS ou WhatsApp para Kateryna ou Valentín.",
+                bookGuarantee: "Consulta gratuita e orçamento preliminar em Espanha e projetos VIP na Europa.",
+                fNameLabel: "O seu nome *",
+                fNamePh: "Alexandre",
+                fPhoneLabel: "O seu telefone *",
+                fServiceLabel: "Tipo de serviço *",
+                optTurnkey: "Todos os trabalhos de construção e acabamentos (Chave na Mão)",
+                optScreed: "Betonilha / Regularização de Piso",
+                optDrywall: "Trabalhos em Pladur (Gesso Cartonado)",
+                optPlumbing: "Instalação / restauro de água e esgotos",
+                optElectric: "Reparação / substituição elétrica e quadros",
+                optHvac: "Sistemas de ar condicionado de todos os tipos",
+                optSolar: "Alimentação autónoma, Energia Solar (SES)",
+                optFurniture: "Mobiliário por encomenda individual",
+                fRecipientLabel: "Enviar pedido para",
+                recKateryna: "Kateryna — Diretora (+34 688 20 91 99)",
+                recValentyn: "Valentín — Gerente (+34 698 63 54 64)",
+                fDateStartLabel: "Data de início *",
+                fDateEndLabel: "Data de conclusão",
+                fAreaLabel: "País / Cidade / Área (m²)",
+                fCommentLabel: "Detalhes do pedido (eletricidade, solar, móveis, águas, etc.)",
+                fCommentPh: "Indique país/cidade (Espanha ou outro país da Europa), trabalhos pretendidos...",
+                fSubmitSms: "Reservar e Enviar SMS",
+                fSubmitAll: "Outras Opções de Envio",
+                succTitle: "Reserva de Datas Pronta!",
+                succDesc: "Escolha um canal abaixo para enviar a sua reserva imediatamente:",
+                sendSms: "Enviar SMS",
+                callNow: "Ligar Agora",
+                footerSub: "Espanha e Europa • Chave na Mão • Betonilha • Pladur • Eletricidade • Águas • Climatização • Solar • Móveis",
+                footerCopy: "© 2026 NOVAFORMA BCN. Todos os direitos reservados.",
+                smsHeader: "RESERVA DE REMODELAÇÃO (NOVAFORMA BCN)",
+                smsName: "Nome",
+                smsPhone: "Tel",
+                smsService: "Serviço",
+                smsArea: "Local/m²",
+                smsDates: "Datas",
+                smsDetails: "Detalhes"
             },
             ru: {
                 brandSub: "Премиум Ремонт",
                 navServices: "Услуги",
                 navPortfolio: "Наши работы",
+                navReviews: "Отзывы",
                 navContacts: "Руководство",
                 navBooking: "Бронирование",
                 navCta: "Заказать",
-                heroBadge: "NOVAFORMA BCN • Элитное строительство и инженерия",
+                heroBadge: "NOVAFORMA BCN • Испания и Европа",
+                heroGeoTag: "Вся Испания • Выезд в страны Европы",
                 heroTitle1: "Безупречный",
                 heroTitle2: "Евроремонт под ключ",
-                heroDesc: "Все виды строительных и отделочных работ премиум-класса: стяжка пола, гипсокартон, электрика, водоснабжение, кондиционирование, автономное питание (СЭС) и изготовление мебели по индивидуальному заказу.",
+                heroDesc: "Все виды строительных и отделочных работ премиум-класса в Испании (а за достойную оплату выезжаем и в другие страны Европы): стяжка пола, гипсокартон, электрика, водоснабжение, кондиционирование, автономное питание (СЭС) и мебель на заказ.",
                 heroBtnBook: "Забронировать дату ремонта",
                 heroBtnCall: "Связаться с руководством",
                 katerynaRole: "Директор • Катерина",
@@ -1491,17 +1778,33 @@
                 portTitle: "Примеры наших объектов",
                 portSub: "Каждый объект выполняется с ювелирным вниманием к геометрии плоскостей, надежности инженерных сетей и безупречной эстетике.",
                 p1Cat: "Под ключ и мебель",
-                p1Title: "Современные апартаменты и индивидуальная мебель",
+                p1Title: "Дизайнерские кухни и индивидуальная мебель",
                 p2Cat: "Гипсокартон и климат",
-                p2Title: "Многоуровневые потолки и скрытое кондиционирование",
+                p2Title: "Многоуровневые LED-потолки и скрытое кондиционирование",
                 p3Cat: "Стяжка и полы",
-                p3Title: "Идеальная плоскость под паркет и плитку",
+                p3Title: "Идеальная плоскость под паркет и керамогранит",
                 p4Cat: "Электрика и щитки",
-                p4Title: "Монтаж распределительных щитков и проводки",
+                p4Title: "Монтаж распределительных щитков и инженерных сетей",
                 p5Cat: "СЭС и автономность",
-                p5Title: "Солнечные электростанции и резервное питание",
+                p5Title: "Солнечные электростанции (СЭС) и резервное питание",
                 p6Cat: "Водоснабжение и санузлы",
-                p6Title: "Инженерная сантехника и керамогранит",
+                p6Title: "Инженерная сантехника и премиальные ванные комнаты",
+                geoTag: "География работы",
+                geoTitle: "Работаем по всей Испании — а за достойную оплату выезжаем в другие страны Европы",
+                geoDesc: "Наша основная база находится в Барселоне, работаем по всей Испании (Каталония, Мадрид, Валенсия, Аликанте, Малага, Марбелья и острова). Для комплексных объектов с достойной оплатой наша бригада опытных мастеров готова выехать в любую страну Европы (Франция, Португалия, Германия, Швейцария, Андорра, Италия и др.).",
+                geoSpainTitle: "Вся Испания",
+                geoSpainSub: "Барселона, Мадрид, Коста-Брава, Коста-дель-Соль",
+                geoEuTitle: "Страны Европы (VIP)",
+                geoEuSub: "Выезд бригады на объекты с достойным бюджетом",
+                revTag: "Проверенные отзывы",
+                revTitle: "Отзывы наших клиентов",
+                revSub: "Доверие владельцев недвижимости и инвесторов в Испании и Европе — наша лучшая рекомендация.",
+                rev1Text: "«Заказывали в NOVAFORMA BCN капитальный ремонт квартиры в Барселоне под ключ: новая стяжка, гипсокартон со скрытой подсветкой, сборка электрощитка и кухня на заказ. Валентин и Катерина всё сделали в срок, чисто и с ювелирной точностью.»",
+                rev1Role: "Евроремонт квартиры под ключ",
+                rev2Text: "«Ребята установили солнечную электростанцию с литиевыми аккумуляторами и АВР, канальные кондиционеры и полностью переделали водоснабжение. Дом теперь на 100% автономен, а сборка щитка выглядит как образец инженерии.»",
+                rev2Role: "Солнечные панели (СЭС) и климат",
+                rev3Text: "«Договорились о достойной оплате, и бригада приехала из Испании сделать нам полный ремонт с гардеробными и мебелью на заказ. Ежедневные фото- и видеоотчеты, никаких скрытых доплат и высочайшее качество.»",
+                rev3Role: "VIP-проект с выездом в Европу",
                 mastersTag: "Прямой контакт",
                 mastersTitle: "Руководство NOVAFORMA BCN",
                 directorLabel: "Директор",
@@ -1512,7 +1815,7 @@
                 bookTag: "Онлайн-бронирование и SMS",
                 bookTitle: "Забронировать ремонт на даты",
                 bookDesc: "Выберите нужные услуги, укажите даты начала и ориентировочного завершения, и мгновенно отправьте бронирование по SMS или в мессенджер Катерине или Валентину.",
-                bookGuarantee: "Бесплатная консультация и предварительный расчет стоимости работ под ключ.",
+                bookGuarantee: "Бесплатная консультация и расчет стоимости в Испании и под выезд в Европу.",
                 fNameLabel: "Ваше имя *",
                 fNamePh: "Александр",
                 fPhoneLabel: "Ваш телефон *",
@@ -1530,22 +1833,22 @@
                 recValentyn: "Валентин — Руководитель (+34 698 63 54 64)",
                 fDateStartLabel: "Дата начала *",
                 fDateEndLabel: "Дата завершения",
-                fAreaLabel: "Площадь (м²) / Объект",
+                fAreaLabel: "Страна / Город / Площадь (м²)",
                 fCommentLabel: "Детали заказа (электрика, СЭС, мебель, сантехника и т.д.)",
-                fCommentPh: "Укажите какие работы нужны, адрес объекта или удобное время для звонка...",
+                fCommentPh: "Укажите страну/город (Испания или другая страна Европы), какие работы нужны...",
                 fSubmitSms: "Забронировать и отправить SMS",
                 fSubmitAll: "Другие способы отправки",
                 succTitle: "Бронирование на даты сформировано!",
                 succDesc: "Выберите удобный канал, чтобы мгновенно отправить сформированную заявку:",
                 sendSms: "Отправить SMS",
                 callNow: "Позвонить",
-                footerSub: "Ремонт под ключ • Стяжка • Гипсокартон • Электрика • Сантехника • Климат • СЭС • Мебель",
+                footerSub: "Испания и Европа • Ремонт под ключ • Стяжка • Гипсокартон • Электрика • Сантехника • Климат • СЭС • Мебель",
                 footerCopy: "© 2026 NOVAFORMA BCN. Все права защищены.",
                 smsHeader: "БРОНИРОВАНИЕ РЕМОНТА (NOVAFORMA BCN)",
                 smsName: "Имя",
                 smsPhone: "Тел",
                 smsService: "Работы",
-                smsArea: "Объект/Площа",
+                smsArea: "Город/Площадь",
                 smsDates: "Даты",
                 smsDetails: "Детали"
             }
